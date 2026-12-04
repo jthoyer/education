@@ -64,10 +64,70 @@ function render() {
     distanceCaption.textContent = gap === 0 ? "You hit the target. Beautifully done." : `${gap} away from ${state.target}. Every route teaches you something.`;
   } else { distance.textContent = "—"; distanceCaption.textContent = "Use all six numbers to see your score."; }
 }
+function solvePuzzle() {
+  const numbers = state.numbers;
+  const states = Array.from({ length: 1 << numbers.length }, () => new Map());
+  numbers.forEach((number, index) => states[1 << index].set(number, String(number)));
+  for (let mask = 1; mask < states.length; mask += 1) {
+    const current = states[mask];
+    if (!current.size) continue;
+    for (const [value, expr] of current) {
+      for (let index = 0; index < numbers.length; index += 1) {
+        if (mask & (1 << index)) continue;
+        const nextMask = mask | (1 << index);
+        const number = numbers[index];
+        const operations = [
+          ["+", value + number],
+          ["−", value - number],
+          ["×", value * number],
+          ["÷", number !== 0 && value % number === 0 ? value / number : null]
+        ];
+        for (const [operator, nextValue] of operations) {
+          if (nextValue === null || !Number.isInteger(nextValue) || Math.abs(nextValue) > 100000) continue;
+          if (!states[nextMask].has(nextValue)) states[nextMask].set(nextValue, `(${expr} ${operator} ${number})`);
+        }
+      }
+    }
+  }
+  const results = [...states[(1 << numbers.length) - 1]]
+    .map(([value, expr]) => ({ value, expr, distance: Math.abs(state.target - value) }))
+    .sort((a, b) => a.distance - b.distance || Math.abs(a.value) - Math.abs(b.value));
+  const selected = [];
+  const seen = new Set();
+  for (const result of results) {
+    if (seen.has(result.value)) continue;
+    selected.push(result);
+    seen.add(result.value);
+    if (selected.length === 4) break;
+  }
+  return selected;
+}
+function getStrategyTip() {
+  const large = state.numbers.filter(number => number >= 25);
+  if (state.target >= 500) return "This target is large: look for a multiplication early, then use addition to fine-tune.";
+  if (large.length >= 2) return "Save one large card for the end if you can. It gives you more control over the final distance.";
+  return "Start by estimating the scale of the target, then keep a card available to adjust the last few points.";
+}
+function renderAnswers() {
+  const answers = solvePuzzle();
+  const content = $("answersContent");
+  if (!answers.length) {
+    content.innerHTML = '<p class="no-answers">No complete route was found with whole-number division. Try a new puzzle.</p>';
+  } else {
+    content.innerHTML = answers.map((answer, index) => `<article class="answer-card ${index === 0 ? "answer-card--best" : ""}"><div><span class="answer-label">${index === 0 ? "Closest route" : `Alternative ${index}`}</span><strong>${answer.expr}</strong></div><span class="answer-result">${answer.value}<small>${answer.distance === 0 ? "exact" : `${answer.distance} away`}</small></span></article>`).join("");
+  }
+  $("strategyTip").textContent = getStrategyTip();
+  $("answersPanel").hidden = false;
+  status.textContent = "Answers are shown below. Notice the route, not just the result.";
+  $("closeAnswers").focus();
+}
 document.querySelectorAll(".operator").forEach(button => button.addEventListener("click", () => chooseOperator(button.dataset.op)));
 $("undoButton").addEventListener("click", restore);
 $("resetButton").addEventListener("click", () => { state.remaining = [...state.numbers]; state.expression = []; state.result = null; state.pendingOperator = null; state.history = []; status.textContent = "Round reset. Pick a number to begin."; render(); });
 $("newRoundButton").addEventListener("click", () => { state.round += 1; makeRound(); });
+$("refreshRoundButton").addEventListener("click", () => { state.round += 1; makeRound(); });
+$("answersButton").addEventListener("click", renderAnswers);
+$("closeAnswers").addEventListener("click", () => { $("answersPanel").hidden = true; $("answersButton").focus(); });
 $("closeGame").addEventListener("click", closeGame);
 ["headerStart", "heroStart", "cardStart"].forEach(id => $(id).addEventListener("click", openGame));
 document.addEventListener("keydown", event => { if (event.key === "Escape" && !game.hidden) closeGame(); });
