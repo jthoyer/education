@@ -1,9 +1,9 @@
 ---
 name: verify
-description: Verify the Brightside Education static site and Math Them Together game.
+description: Verify the Education static site and Math Them Together game.
 ---
 
-# Verify Brightside Education
+# Verify Education
 
 From the repository root:
 

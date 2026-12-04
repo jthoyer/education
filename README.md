@@ -1,6 +1,6 @@
-# Brightside Education
+# Education
 
-Brightside is a front-end-only learning hub prototype. It currently contains
+This is a front-end-only learning hub prototype. It currently contains
 one playable system: **Math Them Together**.
 
 ## Run it
@@ -17,7 +17,7 @@ Then visit <http://localhost:8000>.
 
 ### Point of view
 
-Brightside makes learning feel like finding something. The interface is warm,
+The interface makes learning feel like finding something. It is warm,
 editorial, and low-pressure: cream paper for the canvas, ink navy for
 confidence, coral for invitation/action, and mint for progress.
 
