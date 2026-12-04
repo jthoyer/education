@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f6f1e8" />
+    <meta name="description" content="Brightside makes learning feel like finding something, one small interactive system at a time." />
+    <title>Brightside — Learn by doing</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="Brightside home">
+        <span class="brand-mark" aria-hidden="true">✳</span>
+        <span>Brightside</span>
+      </a>
+      <nav class="top-nav" aria-label="Primary navigation">
+        <a href="#explore">Explore</a>
+        <a href="#about">How it works</a>
+      </nav>
+      <button class="button button--small button--outline" id="headerStart">Play a round <span aria-hidden="true">↗</span></button>
+    </header>
+
+    <main id="top">
+      <section class="hero page-shell">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> A little practice, every day</p>
+          <h1>Make a little<br /><em>sense</em> of it.</h1>
+          <p class="hero-lede">Short, satisfying learning experiences for curious people. Start with a number puzzle that rewards creative thinking over perfect answers.</p>
+          <div class="hero-actions">
+            <button class="button button--primary" id="heroStart">Try Math Them Together <span aria-hidden="true">→</span></button>
+            <a class="text-link" href="#explore">See all systems <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+        <div class="hero-art" aria-label="Illustration of a number puzzle" role="img">
+          <div class="orbit orbit--one"></div>
+          <div class="orbit orbit--two"></div>
+          <div class="equation-card">
+            <span class="equation-label">TODAY'S QUESTION</span>
+            <strong>6 × 4 + 9</strong>
+            <span class="equation-answer">= <i>33</i></span>
+          </div>
+          <div class="float-note float-note--top">curiosity<br /><span>→</span></div>
+          <div class="float-note float-note--bottom">small steps<br /><span>big shifts</span></div>
+        </div>
+      </section>
+
+      <section class="intro-strip" id="explore">
+        <div class="page-shell strip-inner">
+          <p class="section-kicker">Your learning shelf</p>
+          <p class="strip-copy">One good question is enough to get started.</p>
+          <span class="strip-count">01 / 03</span>
+        </div>
+      </section>
+
+      <section class="systems page-shell">
+        <article class="system-card system-card--featured">
+          <div class="system-card__content">
+            <div class="card-meta"><span class="status-pill status-pill--live">Ready to play</span><span>5–10 min</span></div>
+            <h2>Math Them<br /><em>Together</em></h2>
+            <p>Six numbers. One target. Infinite ways to get there. Build an expression and see how close your intuition can take you.</p>
+            <button class="button button--dark" id="cardStart">Open the game <span aria-hidden="true">→</span></button>
+          </div>
+          <div class="number-burst" aria-hidden="true">
+            <span class="number-tile tile--coral">8</span>
+            <span class="number-tile tile--cream">3</span>
+            <span class="number-tile tile--mint">7</span>
+            <span class="number-tile tile--blue">×</span>
+            <span class="number-tile tile--yellow">+</span>
+            <span class="target-tile">42</span>
+          </div>
+        </article>
+        <div class="system-grid">
+          <article class="system-card system-card--coming">
+            <div class="coming-icon" aria-hidden="true">Aa</div>
+            <div><div class="card-meta"><span>Coming next</span></div><h3>Word<br />playground</h3><p>Find the exact word for the feeling.</p></div>
+            <span class="card-arrow" aria-hidden="true">↗</span>
+          </article>
+          <article class="system-card system-card--coming system-card--lavender">
+            <div class="coming-icon" aria-hidden="true">◌</div>
+            <div><div class="card-meta"><span>Coming next</span></div><h3>Pattern<br />spotter</h3><p>Notice what changes, and what stays.</p></div>
+            <span class="card-arrow" aria-hidden="true">↗</span>
+          </article>
+        </div>
+      </section>
+
+      <section class="principles page-shell" id="about">
+        <div><p class="section-kicker">The Brightside approach</p><h2>Learning should feel like<br /><em>finding something.</em></h2></div>
+        <div class="principles-list">
+          <div class="principle"><span>01</span><div><h3>Low stakes, high attention</h3><p>No grades here. Just a clear next step and a reason to keep going.</p></div></div>
+          <div class="principle"><span>02</span><div><h3>Practice the thinking</h3><p>The answer is useful. The route you took is the interesting part.</p></div></div>
+          <div class="principle"><span>03</span><div><h3>Leave with a spark</h3><p>Every session ends with one new question to carry with you.</p></div></div>
+        </div>
+      </section>
+    </main>
+
+    <section class="game-overlay" id="game" aria-labelledby="gameTitle" hidden>
+      <div class="game-panel">
+        <div class="game-topbar"><button class="icon-button" id="closeGame" aria-label="Close game">×</button><span class="game-brand">BRIGHTSIDE / MATH 01</span><span class="round-label">ROUND <span id="roundNumber">01</span></span></div>
+        <div class="game-heading"><div><p class="eyebrow"><span class="eyebrow-dot"></span> Math Them Together</p><h2 id="gameTitle">How close can you get?</h2></div><div class="target-box"><span>YOUR TARGET</span><strong id="target">—</strong></div></div>
+        <div class="game-layout">
+          <section class="board" aria-label="Puzzle board">
+            <div class="numbers-label"><span>Your numbers</span><span id="usedCount">0 of 6 used</span></div>
+            <div class="number-pool" id="numberPool"></div>
+            <div class="expression-wrap"><div class="numbers-label"><span>Your equation</span><span>left to right</span></div><div class="expression" id="expression" aria-live="polite"><span class="expression-placeholder">Choose a number to begin</span></div><div class="result-line"><span>Current result</span><strong id="currentResult">—</strong></div></div>
+            <div class="operator-row" aria-label="Arithmetic operators">
+              <button class="operator" data-op="+" aria-label="Add">+</button><button class="operator" data-op="-" aria-label="Subtract">−</button><button class="operator" data-op="*" aria-label="Multiply">×</button><button class="operator" data-op="/" aria-label="Divide">÷</button>
+            </div>
+            <div class="game-actions"><button class="button button--outline" id="undoButton" disabled>Undo</button><button class="button button--outline" id="resetButton">Reset</button><button class="button button--primary" id="newRoundButton">New round <span aria-hidden="true">→</span></button></div>
+          </section>
+          <aside class="score-card"><span class="score-label">Your distance</span><strong class="distance" id="distance">—</strong><span class="distance-caption" id="distanceCaption">Use all six numbers to see your score.</span><div class="score-divider"></div><span class="score-label">A useful reminder</span><p>There is more than one good way to solve a problem. Try a path, notice what happens, then try again.</p><div class="score-scribble" aria-hidden="true">✳</div></aside>
+        </div>
+        <div class="game-status" id="gameStatus" role="status" aria-live="polite">Pick a number to begin your equation.</div>
+      </div>
+    </section>
+    <nav class="mobile-nav" aria-label="Mobile navigation">
+      <a class="mobile-nav__item mobile-nav__item--active" href="#top"><span aria-hidden="true">⌂</span><span>Home</span></a>
+      <a class="mobile-nav__item" href="#explore"><span aria-hidden="true">✳</span><span>Explore</span></a>
+      <a class="mobile-nav__item" href="#about"><span aria-hidden="true">○</span><span>Profile</span></a>
+    </nav>
+    <script src="app.js"></script>
+  </body>
+</html>

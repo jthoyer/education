@@ -1,0 +1,70 @@
+# Brightside Education
+
+Brightside is a front-end-only learning hub prototype. It currently contains
+one playable system: **Math Them Together**.
+
+## Run it
+
+Open `index.html` directly, or serve this folder:
+
+```bash
+python3 -m http.server 8000
+```
+
+Then visit <http://localhost:8000>.
+
+## Design system
+
+### Point of view
+
+Brightside makes learning feel like finding something. The interface is warm,
+editorial, and low-pressure: cream paper for the canvas, ink navy for
+confidence, coral for invitation/action, and mint for progress.
+
+### Tokens
+
+- **Ink:** `#182331` — primary text, dark surfaces, strong contrast
+- **Paper:** `#f6f1e8` — page background
+- **Card:** `#fffdf8` — raised surfaces
+- **Coral:** `#f4775c` — primary action and emphasis
+- **Mint:** `#b8dfc4` — featured learning surface
+- **Blue / yellow / lavender:** supporting system accents
+- **Radius:** 22px cards, 999px pills, 12–16px controls
+- **Spacing:** 8px base rhythm, with 24/48/80px section steps
+
+### Typography
+
+`Fraunces` is the expressive display face for learning prompts, numbers, and
+headlines. `DM Sans` handles navigation, labels, controls, and supporting text.
+The fallback stack keeps the layout usable if fonts are unavailable.
+
+### Components
+
+- **Button:** rounded, concise label, arrow only when it signals movement.
+- **Card:** bordered, soft paper surface, generous internal space.
+- **Eyebrow:** uppercase micro-label with coral dot.
+- **Number tile:** large, high-contrast, tactile selection target.
+- **Status pill:** short state label; never the only way state is communicated.
+- **Overlay:** focused activity with a close button and visible round context.
+
+### Interaction rules
+
+Every action has a visible state. Focus rings are dark and 3px. Game progress
+is announced through a live status region. Reduced-motion preferences disable
+transitions. The game is deliberately left-to-right so the current result is
+always legible and the learner can reason about each move.
+
+### Mobile behavior
+
+At phone widths, the dashboard becomes a compact discovery feed: the featured
+system leads, upcoming systems become a horizontal card shelf, and a persistent
+bottom navigation keeps Home, Explore, and Profile within thumb reach. The game
+becomes a full-height activity with a 3-column number grid, compact operator
+controls, and a short score summary below the board.
+
+## Game rules
+
+Each round creates six integers from 2–20 and a target from 10–100. Use each
+number exactly once, selecting `+`, `−`, `×`, or `/` between numbers. Division
+by zero is blocked. The round is scored by absolute distance from the target;
+an exact result is celebrated, but closeness is the goal.
