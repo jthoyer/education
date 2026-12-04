@@ -51,22 +51,33 @@ The fallback stack keeps the layout usable if fonts are unavailable.
 
 Every action has a visible state. Focus rings are dark and 3px. Game progress
 is announced through a live status region. Reduced-motion preferences disable
-transitions. The game is deliberately left-to-right so the current result is
-always legible and the learner can reason about each move.
+transitions. The game deliberately leaves the working to the learner: cards are
+presented clearly, but calculations happen with pen and paper.
 
 ### Mobile behavior
 
 At phone widths, the dashboard becomes a compact discovery feed: the featured
 system leads, upcoming systems become a horizontal card shelf, and a persistent
 bottom navigation keeps Home, Explore, and Profile within thumb reach. The game
-becomes a full-height activity with a 3-column number grid, compact operator
-controls, and a short score summary below the board.
+becomes a full-height activity with a 3-column number grid, a paper prompt, and
+a short score summary below the board.
 
 ## Game rules
 
 Each round creates six cards from Countdown-style small numbers (1–10) and
 large numbers (25, 50, 75, 100), plus a target from 100–999. Use each card at
-most once, selecting `+`, `−`, `×`, or `/` between numbers. Division by zero
-and divisions that leave a remainder are blocked. The round is scored by
-absolute distance from the target; an exact result is celebrated, but closeness
-is the goal.
+most once and working through addition, subtraction, multiplication, and
+division on paper. Division by zero and divisions that leave a remainder are
+useful constraints to notice. The round is scored by absolute distance from the
+target; an exact result is celebrated, but closeness is the goal.
+
+## Strategy concepts
+
+- **Scale:** compare the target with the cards before choosing a route. Large
+  targets usually need multiplication; smaller gaps can be adjusted with + or −.
+- **Backbone:** build a strong approximate result first, then use the remaining
+  cards to fine-tune it.
+- **Flexibility:** do not spend every useful card at the beginning. Keep a card
+  that can correct the final gap.
+- **Divisibility:** look for pairs that divide cleanly. A whole-number result
+  gives you a stable number to build on.

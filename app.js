@@ -2,10 +2,7 @@ const state = { numbers: [], target: 0, remaining: [], expression: [], result: n
 const $ = (id) => document.getElementById(id);
 const game = $("game");
 const pool = $("numberPool");
-const expression = $("expression");
 const targetEl = $("target");
-const currentResult = $("currentResult");
-const usedCount = $("usedCount");
 const distance = $("distance");
 const distanceCaption = $("distanceCaption");
 const status = $("gameStatus");
@@ -21,7 +18,7 @@ function makeRound() {
   state.remaining = [...state.numbers];
   state.expression = []; state.result = null; state.pendingOperator = null; state.history = [];
   targetEl.textContent = state.target; $("roundNumber").textContent = String(state.round).padStart(2, "0");
-  status.textContent = "Pick a number to begin your equation.";
+  status.textContent = "Use the cards to work on paper, then reveal the answers.";
   render();
 }
 function openGame() { game.hidden = false; document.body.style.overflow = "hidden"; makeRound(); $("closeGame").focus(); }
@@ -52,17 +49,9 @@ function chooseOperator(op) {
 function restore() { const last = state.history.pop(); if (!last) return; state.remaining = last.remaining; state.expression = last.expression; state.result = last.result; state.pendingOperator = last.pendingOperator; render(); }
 function render() {
   pool.innerHTML = "";
-  state.remaining.forEach((num, index) => { const button = document.createElement("button"); button.className = `number-button ${num >= 25 ? "number-button--large" : "number-button--small"}`; button.textContent = num; button.setAttribute("aria-label", `Use ${num >= 25 ? "large" : "small"} number ${num}`); button.addEventListener("click", () => useNumber(num, index)); pool.appendChild(button); });
-  expression.innerHTML = state.expression.length ? state.expression.map(token => token.type === "operator" ? `<span class="expression-op">${token.value === "*" ? "×" : token.value === "/" ? "÷" : token.value}</span>` : `<span class="expression-token">${token.value}</span>`).join("") : '<span class="expression-placeholder">Choose a number to begin</span>';
-  currentResult.textContent = state.result === null ? "—" : state.result;
-  usedCount.textContent = `${6 - state.remaining.length} of 6 used`;
-  document.querySelectorAll(".operator").forEach(button => { button.disabled = state.result === null || state.pendingOperator !== null || state.remaining.length === 0; });
-  $("undoButton").disabled = state.history.length === 0;
-  if (state.remaining.length === 0 && state.result !== null) {
-    const gap = Math.abs(state.target - state.result);
-    distance.textContent = gap === 0 ? "Exact!" : gap;
-    distanceCaption.textContent = gap === 0 ? "You hit the target. Beautifully done." : `${gap} away from ${state.target}. Every route teaches you something.`;
-  } else { distance.textContent = "—"; distanceCaption.textContent = "Use all six numbers to see your score."; }
+  state.numbers.forEach((num) => { const card = document.createElement("div"); card.className = `number-card ${num >= 25 ? "number-card--large" : "number-card--small"}`; card.textContent = num; card.setAttribute("aria-label", `${num >= 25 ? "Large" : "Small"} number ${num}`); card.setAttribute("role", "img"); pool.appendChild(card); });
+  distance.textContent = "—";
+  distanceCaption.textContent = "Solve it on paper, then reveal a few routes.";
 }
 function solvePuzzle() {
   const numbers = state.numbers;
@@ -104,9 +93,9 @@ function solvePuzzle() {
 }
 function getStrategyTip() {
   const large = state.numbers.filter(number => number >= 25);
-  if (state.target >= 500) return "This target is large: look for a multiplication early, then use addition to fine-tune.";
-  if (large.length >= 2) return "Save one large card for the end if you can. It gives you more control over the final distance.";
-  return "Start by estimating the scale of the target, then keep a card available to adjust the last few points.";
+  if (state.target >= 500) return "Scale: for a large target, build a backbone with multiplication, then adjust with addition or subtraction.";
+  if (large.length >= 2) return "Flexibility: keep one large card or a small card unused until you know how much you need to adjust.";
+  return "Divisibility: before dividing, look for pairs that make a whole number. Exact division can unlock a cleaner route.";
 }
 function renderAnswers() {
   const answers = solvePuzzle();
@@ -118,12 +107,9 @@ function renderAnswers() {
   }
   $("strategyTip").textContent = getStrategyTip();
   $("answersPanel").hidden = false;
-  status.textContent = "Answers are shown below. Notice the route, not just the result.";
+  status.textContent = "Answers are shown below. Compare the ideas behind each route.";
   $("closeAnswers").focus();
 }
-document.querySelectorAll(".operator").forEach(button => button.addEventListener("click", () => chooseOperator(button.dataset.op)));
-$("undoButton").addEventListener("click", restore);
-$("resetButton").addEventListener("click", () => { state.remaining = [...state.numbers]; state.expression = []; state.result = null; state.pendingOperator = null; state.history = []; status.textContent = "Round reset. Pick a number to begin."; render(); });
 $("newRoundButton").addEventListener("click", () => { state.round += 1; makeRound(); });
 $("refreshRoundButton").addEventListener("click", () => { state.round += 1; makeRound(); });
 $("answersButton").addEventListener("click", renderAnswers);

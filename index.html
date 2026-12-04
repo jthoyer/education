@@ -100,16 +100,13 @@
     <section class="game-overlay" id="game" aria-labelledby="gameTitle" hidden>
       <div class="game-panel">
         <div class="game-topbar"><button class="icon-button" id="closeGame" aria-label="Close game">×</button><span class="game-brand">MATH / NUMBERS 01</span><button class="refresh-button" id="refreshRoundButton" aria-label="Refresh puzzle">↻ <span>Refresh puzzle</span></button><span class="round-label">ROUND <span id="roundNumber">01</span></span></div>
-        <div class="game-heading"><div><p class="eyebrow"><span class="eyebrow-dot"></span> The numbers game</p><h2 id="gameTitle">Can you hit the target?</h2><p class="game-subtitle">Use each card at most once. Every operation must make a whole number.</p></div><div class="target-box"><span>TARGET</span><strong id="target">—</strong><small>get as close as you can</small></div></div>
+        <div class="game-heading"><div><p class="eyebrow"><span class="eyebrow-dot"></span> The numbers game</p><h2 id="gameTitle">Can you hit the target?</h2><p class="game-subtitle">Take the cards to paper. Work it out yourself, then compare your route.</p></div><div class="target-box"><span>TARGET</span><strong id="target">—</strong><small>get as close as you can</small></div></div>
         <div class="game-layout">
           <section class="board" aria-label="Puzzle board">
-            <div class="numbers-label"><span>Your six cards</span><span id="usedCount">0 of 6 used</span></div>
+            <div class="numbers-label"><span>Your six cards</span><span>Use each card at most once</span></div>
             <div class="number-pool" id="numberPool"></div>
-            <div class="expression-wrap"><div class="numbers-label"><span>Your equation</span><span>left to right</span></div><div class="expression" id="expression" aria-live="polite"><span class="expression-placeholder">Choose a number to begin</span></div><div class="result-line"><span>Current result</span><strong id="currentResult">—</strong></div></div>
-            <div class="operator-row" aria-label="Arithmetic operators">
-              <button class="operator" data-op="+" aria-label="Add">+</button><button class="operator" data-op="-" aria-label="Subtract">−</button><button class="operator" data-op="*" aria-label="Multiply">×</button><button class="operator" data-op="/" aria-label="Divide">÷</button>
-            </div>
-            <div class="game-actions"><button class="button button--outline" id="undoButton" disabled>Undo</button><button class="button button--outline" id="resetButton">Reset</button><button class="button button--outline" id="answersButton">Show answers</button><button class="button button--primary" id="newRoundButton">New round <span aria-hidden="true">→</span></button></div>
+            <div class="paper-prompt"><span class="paper-prompt__icon" aria-hidden="true">✎</span><div><strong>Time to think on paper</strong><p>Try a few routes before you reveal the answers.</p></div></div>
+            <div class="game-actions"><button class="button button--outline" id="answersButton">Reveal answers</button><button class="button button--primary" id="newRoundButton">New puzzle <span aria-hidden="true">→</span></button></div>
           </section>
           <aside class="score-card"><div class="score-card__rule"></div><span class="score-label">Your distance</span><strong class="distance" id="distance">—</strong><span class="distance-caption" id="distanceCaption">Use all six numbers to reveal your score.</span><div class="score-divider"></div><span class="score-label">How to play</span><p>Pick a card, choose an operation, then pick another card. You can use each card once.</p><div class="score-scribble" aria-hidden="true">✳</div></aside>
         </div>
@@ -117,7 +114,7 @@
         <section class="answers-panel" id="answersPanel" hidden aria-labelledby="answersTitle">
           <div class="answers-panel__header"><div><p class="eyebrow"><span class="eyebrow-dot"></span> Learn from the route</p><h3 id="answersTitle">A few ways to get close</h3></div><button class="icon-button" id="closeAnswers" aria-label="Close answers">×</button></div>
           <div id="answersContent"></div>
-          <div class="strategy-strip"><strong>Try this next time</strong><span id="strategyTip">Start by estimating the scale of the target.</span></div>
+          <div class="strategy-strip"><strong>Ways to think</strong><span id="strategyTip">Start with scale: is your target closer to 100 or 1,000?</span></div>
         </section>
       </div>
     </section>
