@@ -10,10 +10,14 @@ const distance = $("distance");
 const distanceCaption = $("distanceCaption");
 const status = $("gameStatus");
 
-function randomNumber() { return Math.floor(Math.random() * 19) + 2; }
+function randomNumber() {
+  const small = Math.floor(Math.random() * 10) + 1;
+  const large = [25, 50, 75, 100][Math.floor(Math.random() * 4)];
+  return Math.random() < 0.34 ? large : small;
+}
 function makeRound() {
   state.numbers = Array.from({ length: 6 }, randomNumber);
-  state.target = Math.floor(Math.random() * 91) + 10;
+  state.target = Math.floor(Math.random() * 900) + 100;
   state.remaining = [...state.numbers];
   state.expression = []; state.result = null; state.pendingOperator = null; state.history = [];
   targetEl.textContent = state.target; $("roundNumber").textContent = String(state.round).padStart(2, "0");
@@ -22,7 +26,7 @@ function makeRound() {
 }
 function openGame() { game.hidden = false; document.body.style.overflow = "hidden"; makeRound(); $("closeGame").focus(); }
 function closeGame() { game.hidden = true; document.body.style.overflow = ""; }
-function calculate(a, op, b) { if (op === "+") return a + b; if (op === "-") return a - b; if (op === "*") return a * b; return b === 0 ? null : a / b; }
+function calculate(a, op, b) { if (op === "+") return a + b; if (op === "-") return a - b; if (op === "*") return a * b; return b === 0 || a % b !== 0 ? null : a / b; }
 function snapshot() { state.history.push({ remaining: [...state.remaining], expression: [...state.expression], result: state.result, pendingOperator: state.pendingOperator }); }
 function useNumber(value, index) {
   if (state.pendingOperator === null && state.result !== null) return;
@@ -34,7 +38,7 @@ function useNumber(value, index) {
   else {
     const previous = state.result;
     const next = calculate(previous, state.pendingOperator, value);
-    if (next === null || !Number.isFinite(next)) { restore(); status.textContent = "That would divide by zero. Try another route."; return; }
+    if (next === null || !Number.isFinite(next)) { restore(); status.textContent = "That division would leave a remainder. Try another route."; return; }
     state.result = Math.round(next * 100) / 100;
     state.pendingOperator = null;
   }
@@ -48,7 +52,7 @@ function chooseOperator(op) {
 function restore() { const last = state.history.pop(); if (!last) return; state.remaining = last.remaining; state.expression = last.expression; state.result = last.result; state.pendingOperator = last.pendingOperator; render(); }
 function render() {
   pool.innerHTML = "";
-  state.remaining.forEach((num, index) => { const button = document.createElement("button"); button.className = "number-button"; button.textContent = num; button.setAttribute("aria-label", `Use number ${num}`); button.addEventListener("click", () => useNumber(num, index)); pool.appendChild(button); });
+  state.remaining.forEach((num, index) => { const button = document.createElement("button"); button.className = `number-button ${num >= 25 ? "number-button--large" : "number-button--small"}`; button.textContent = num; button.setAttribute("aria-label", `Use ${num >= 25 ? "large" : "small"} number ${num}`); button.addEventListener("click", () => useNumber(num, index)); pool.appendChild(button); });
   expression.innerHTML = state.expression.length ? state.expression.map(token => token.type === "operator" ? `<span class="expression-op">${token.value === "*" ? "×" : token.value === "/" ? "÷" : token.value}</span>` : `<span class="expression-token">${token.value}</span>`).join("") : '<span class="expression-placeholder">Choose a number to begin</span>';
   currentResult.textContent = state.result === null ? "—" : state.result;
   usedCount.textContent = `${6 - state.remaining.length} of 6 used`;
@@ -68,4 +72,3 @@ $("closeGame").addEventListener("click", closeGame);
 ["headerStart", "heroStart", "cardStart"].forEach(id => $(id).addEventListener("click", openGame));
 document.addEventListener("keydown", event => { if (event.key === "Escape" && !game.hidden) closeGame(); });
 makeRound();
-

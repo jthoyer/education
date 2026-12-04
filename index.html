@@ -100,10 +100,10 @@
     <section class="game-overlay" id="game" aria-labelledby="gameTitle" hidden>
       <div class="game-panel">
         <div class="game-topbar"><button class="icon-button" id="closeGame" aria-label="Close game">×</button><span class="game-brand">BRIGHTSIDE / MATH 01</span><span class="round-label">ROUND <span id="roundNumber">01</span></span></div>
-        <div class="game-heading"><div><p class="eyebrow"><span class="eyebrow-dot"></span> Math Them Together</p><h2 id="gameTitle">How close can you get?</h2></div><div class="target-box"><span>YOUR TARGET</span><strong id="target">—</strong></div></div>
+        <div class="game-heading"><div><p class="eyebrow"><span class="eyebrow-dot"></span> The numbers game</p><h2 id="gameTitle">Can you hit the target?</h2><p class="game-subtitle">Use each card at most once. Every operation must make a whole number.</p></div><div class="target-box"><span>TARGET</span><strong id="target">—</strong><small>get as close as you can</small></div></div>
         <div class="game-layout">
           <section class="board" aria-label="Puzzle board">
-            <div class="numbers-label"><span>Your numbers</span><span id="usedCount">0 of 6 used</span></div>
+            <div class="numbers-label"><span>Your six cards</span><span id="usedCount">0 of 6 used</span></div>
             <div class="number-pool" id="numberPool"></div>
             <div class="expression-wrap"><div class="numbers-label"><span>Your equation</span><span>left to right</span></div><div class="expression" id="expression" aria-live="polite"><span class="expression-placeholder">Choose a number to begin</span></div><div class="result-line"><span>Current result</span><strong id="currentResult">—</strong></div></div>
             <div class="operator-row" aria-label="Arithmetic operators">
@@ -111,7 +111,7 @@
             </div>
             <div class="game-actions"><button class="button button--outline" id="undoButton" disabled>Undo</button><button class="button button--outline" id="resetButton">Reset</button><button class="button button--primary" id="newRoundButton">New round <span aria-hidden="true">→</span></button></div>
           </section>
-          <aside class="score-card"><span class="score-label">Your distance</span><strong class="distance" id="distance">—</strong><span class="distance-caption" id="distanceCaption">Use all six numbers to see your score.</span><div class="score-divider"></div><span class="score-label">A useful reminder</span><p>There is more than one good way to solve a problem. Try a path, notice what happens, then try again.</p><div class="score-scribble" aria-hidden="true">✳</div></aside>
+          <aside class="score-card"><div class="score-card__rule"></div><span class="score-label">Your distance</span><strong class="distance" id="distance">—</strong><span class="distance-caption" id="distanceCaption">Use all six numbers to reveal your score.</span><div class="score-divider"></div><span class="score-label">How to play</span><p>Pick a card, choose an operation, then pick another card. You can use each card once.</p><div class="score-scribble" aria-hidden="true">✳</div></aside>
         </div>
         <div class="game-status" id="gameStatus" role="status" aria-live="polite">Pick a number to begin your equation.</div>
       </div>

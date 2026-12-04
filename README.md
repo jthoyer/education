@@ -64,7 +64,9 @@ controls, and a short score summary below the board.
 
 ## Game rules
 
-Each round creates six integers from 2–20 and a target from 10–100. Use each
-number exactly once, selecting `+`, `−`, `×`, or `/` between numbers. Division
-by zero is blocked. The round is scored by absolute distance from the target;
-an exact result is celebrated, but closeness is the goal.
+Each round creates six cards from Countdown-style small numbers (1–10) and
+large numbers (25, 50, 75, 100), plus a target from 100–999. Use each card at
+most once, selecting `+`, `−`, `×`, or `/` between numbers. Division by zero
+and divisions that leave a remainder are blocked. The round is scored by
+absolute distance from the target; an exact result is celebrated, but closeness
+is the goal.

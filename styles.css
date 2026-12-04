@@ -75,3 +75,25 @@
   .game-status{margin:11px 3px 0;font-size:12px}
 }
 @media(min-width:761px){.mobile-nav{display:none}}
+.game-subtitle{color:var(--muted);font-size:14px;margin:12px 0 0;max-width:380px}
+.target-box{position:relative;min-width:175px;padding:18px 26px 16px;border-radius:16px;box-shadow:0 8px 0 #ad3f2d33}
+.target-box strong{font-size:58px;letter-spacing:-.06em}
+.target-box small{display:block;font-size:10px;margin-top:3px;opacity:.8}
+.number-pool{padding:5px 0 12px}
+.number-button{position:relative;min-height:78px;border:2px solid var(--ink);background:#fffdf8;box-shadow:0 4px 0 #18233122}
+.number-button::after{content:"";position:absolute;top:7px;right:8px;width:5px;height:5px;border-radius:50%;background:var(--coral);opacity:.7}
+.number-button--large{background:var(--yellow);border-color:#b48c25}
+.number-button--large::after{background:var(--ink)}
+.number-button--small{background:#fffdf8}
+.number-button:hover:not(:disabled){border-color:var(--coral-dark);box-shadow:0 6px 0 #18233122}
+.board{box-shadow:0 8px 0 #1823310c}
+.score-card__rule{height:5px;width:42px;background:var(--coral);border-radius:20px;margin-bottom:30px}
+.score-card .score-label{display:block}
+@media(max-width:760px){
+  .game-subtitle{font-size:12px;line-height:1.35;margin-top:8px;max-width:220px}
+  .target-box{min-width:106px;padding:10px 12px;box-shadow:0 5px 0 #ad3f2d33}
+  .target-box strong{font-size:34px}
+  .target-box small{font-size:8px}
+  .number-button{min-height:63px;box-shadow:0 3px 0 #18233122}
+  .score-card__rule{margin-bottom:12px}
+}
