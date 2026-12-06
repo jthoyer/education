@@ -1,6 +1,5 @@
 const state = { numbers: [], target: 0, remaining: [], expression: [], result: null, pendingOperator: null, history: [], round: 1 };
 const $ = (id) => document.getElementById(id);
-const game = $("game");
 const pool = $("numberPool");
 const targetEl = $("target");
 const distance = $("distance");
@@ -21,8 +20,6 @@ function makeRound() {
   status.textContent = "Use the cards to work on paper, then reveal the answers.";
   render();
 }
-function openGame() { game.hidden = false; document.body.style.overflow = "hidden"; makeRound(); $("closeGame").focus(); }
-function closeGame() { game.hidden = true; document.body.style.overflow = ""; }
 function calculate(a, op, b) { if (op === "+") return a + b; if (op === "-") return a - b; if (op === "*") return a * b; return b === 0 || a % b !== 0 ? null : a / b; }
 function snapshot() { state.history.push({ remaining: [...state.remaining], expression: [...state.expression], result: state.result, pendingOperator: state.pendingOperator }); }
 function useNumber(value, index) {
@@ -114,7 +111,4 @@ $("newRoundButton").addEventListener("click", () => { state.round += 1; makeRoun
 $("refreshRoundButton").addEventListener("click", () => { state.round += 1; makeRound(); });
 $("answersButton").addEventListener("click", renderAnswers);
 $("closeAnswers").addEventListener("click", () => { $("answersPanel").hidden = true; $("answersButton").focus(); });
-$("closeGame").addEventListener("click", closeGame);
-["headerStart", "heroStart", "cardStart"].forEach(id => $(id).addEventListener("click", openGame));
-document.addEventListener("keydown", event => { if (event.key === "Escape" && !game.hidden) closeGame(); });
 makeRound();

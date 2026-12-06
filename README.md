@@ -1,7 +1,7 @@
 # Education
 
-This is a front-end-only learning hub prototype. It currently contains
-one playable system: **Math Them Together**.
+A front-end-only learning hub: one dashboard and standalone game pages. It
+currently ships **Math Them Together** and **Wordle**.
 
 ## Run it
 
@@ -12,6 +12,22 @@ python3 -m http.server 8000
 ```
 
 Then visit <http://localhost:8000>.
+
+## Files
+
+- `index.html` — the dashboard and learning shelf.
+- `math.html` + `app.js` — Math Them Together, a paper-first number game.
+- `wordle.html` + `wordle.js` — Wordle with a 30-puzzle archive.
+- `styles.css` — the shared visual system and game page styles.
+- `.claude/rules/education.md` — the binding ruleset for this project.
+- `.claude/skills/verify/SKILL.md` — the verification recipe.
+
+## Navigation model
+
+Games are pages, not popups. The dashboard links to `math.html` or `wordle.html`
+in the current tab. Each game page uses the shared header: the Education brand
+and an “All systems” link both return to `index.html`. There is no close button
+and no Escape-to-close behaviour. See the ruleset before adding a game.
 
 ## Design system
 
@@ -40,38 +56,49 @@ The fallback stack keeps the layout usable if fonts are unavailable.
 
 ### Components
 
-- **Button:** rounded, concise label, arrow only when it signals movement.
+- **Button / link-button:** rounded, concise label, arrow only when it signals
+  movement.
 - **Card:** bordered, soft paper surface, generous internal space.
 - **Eyebrow:** uppercase micro-label with coral dot.
-- **Number tile:** large, high-contrast, tactile selection target.
+- **Number card:** large, high-contrast, tactile selection target.
 - **Status pill:** short state label; never the only way state is communicated.
-- **Overlay:** focused activity with a close button and visible round context.
+- **Game page shell:** brand and back link above a single game panel. No overlay.
 
 ### Interaction rules
 
 Every action has a visible state. Focus rings are dark and 3px. Game progress
 is announced through a live status region. Reduced-motion preferences disable
-transitions. The game deliberately leaves the working to the learner: cards are
-presented clearly, but calculations happen with pen and paper.
+transitions. The math game deliberately leaves the working to the learner:
+cards are presented clearly, but calculations happen with pen and paper.
 
-### Mobile behavior
+### Mobile behaviour
 
 At phone widths, the dashboard becomes a compact discovery feed: the featured
 system leads, upcoming systems become a horizontal card shelf, and a persistent
-bottom navigation keeps Home, Explore, and Profile within thumb reach. The game
-becomes a full-height activity with a 3-column number grid, a paper prompt, and
-a short score summary below the board.
+bottom navigation keeps Home, Explore, and Profile within thumb reach. Game
+pages drop the dashboard navigation and use the shared game header, with the
+panel running edge to edge and the board stacking above the score card.
 
 ## Game rules
 
+### Math Them Together
+
 Each round creates six cards from Countdown-style small numbers (1–10) and
 large numbers (25, 50, 75, 100), plus a target from 100–999. Use each card at
-most once and working through addition, subtraction, multiplication, and
-division on paper. Division by zero and divisions that leave a remainder are
-useful constraints to notice. The round is scored by absolute distance from the
-target; an exact result is celebrated, but closeness is the goal.
+most once and work through addition, subtraction, multiplication, and division
+on paper. Division by zero and divisions that leave a remainder are useful
+constraints to notice. Reveal answers to compare routes; closeness is the goal.
 
-## Strategy concepts
+### Wordle
+
+Six guesses for a five-letter word. Green marks the right letter in the right
+spot, yellow marks the right letter in the wrong spot, and grey rules a letter
+out. Guesses must be five-letter words from the game's word list. The archive
+holds the last 30 daily puzzles: open it to replay any of them, and Next game
+serves a random one. Solved puzzles are marked and remembered in
+`localStorage`.
+
+## Strategy concepts (math)
 
 - **Scale:** compare the target with the cards before choosing a route. Large
   targets usually need multiplication; smaller gaps can be adjusted with + or −.

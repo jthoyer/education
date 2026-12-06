@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f6f1e8" />
+    <meta name="description" content="Math Them Together — combine six cards to get as close as you can to the target." />
+    <title>Math Them Together — Education</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="game-page">
+    <header class="game-page-header">
+      <a class="brand" href="index.html" aria-label="Education home">
+        <span class="brand-mark" aria-hidden="true">✳</span>
+        <span>Education</span>
+      </a>
+      <a class="text-link game-page-back" href="index.html"><span aria-hidden="true">←</span> All systems</a>
+    </header>
+
+    <main class="game-panel" aria-labelledby="gameTitle">
+      <div class="game-topbar">
+        <span class="game-brand">MATH / NUMBERS 01</span>
+        <button class="refresh-button" id="refreshRoundButton" aria-label="Refresh puzzle">↻ <span>Refresh puzzle</span></button>
+        <span class="round-label">ROUND <span id="roundNumber">01</span></span>
+      </div>
+      <div class="game-heading">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-dot"></span> The numbers game</p>
+          <h1 id="gameTitle" class="game-title">Can you hit the target?</h1>
+          <p class="game-subtitle">Take the cards to paper. Work it out yourself, then compare your route.</p>
+        </div>
+        <div class="target-box"><span>TARGET</span><strong id="target">—</strong><small>get as close as you can</small></div>
+      </div>
+      <div class="game-layout">
+        <section class="board" aria-label="Puzzle board">
+          <div class="numbers-label"><span>Your six cards</span><span>Use each card at most once</span></div>
+          <div class="number-pool" id="numberPool"></div>
+          <div class="paper-prompt"><span class="paper-prompt__icon" aria-hidden="true">✎</span><div><strong>Time to think on paper</strong><p>Try a few routes before you reveal the answers.</p></div></div>
+          <div class="game-actions"><button class="button button--outline" id="answersButton">Reveal answers</button><button class="button button--primary" id="newRoundButton">New puzzle <span aria-hidden="true">→</span></button></div>
+        </section>
+        <aside class="score-card">
+          <div class="score-card__rule"></div>
+          <span class="score-label">Your distance</span>
+          <strong class="distance" id="distance">—</strong>
+          <span class="distance-caption" id="distanceCaption">Use all six numbers to reveal your score.</span>
+          <div class="score-divider"></div>
+          <span class="score-label">How to play</span>
+          <p>Pick a card, choose an operation, then pick another card. You can use each card once.</p>
+          <div class="score-scribble" aria-hidden="true">✳</div>
+        </aside>
+      </div>
+      <div class="game-status" id="gameStatus" role="status" aria-live="polite">Pick a number to begin your equation.</div>
+      <section class="answers-panel" id="answersPanel" hidden aria-labelledby="answersTitle">
+        <div class="answers-panel__header">
+          <div><p class="eyebrow"><span class="eyebrow-dot"></span> Learn from the route</p><h2 id="answersTitle" class="panel-title">A few ways to get close</h2></div>
+          <button class="icon-button" id="closeAnswers" aria-label="Close answers">×</button>
+        </div>
+        <div id="answersContent"></div>
+        <div class="strategy-strip"><strong>Ways to think</strong><span id="strategyTip">Start with scale: is your target closer to 100 or 1,000?</span></div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -13,15 +13,15 @@
   </head>
   <body>
     <header class="site-header">
-      <a class="brand" href="#top" aria-label="Education home">
+      <a class="brand" href="index.html" aria-label="Education home">
         <span class="brand-mark" aria-hidden="true">✳</span>
         <span>Education</span>
       </a>
       <nav class="top-nav" aria-label="Primary navigation">
-        <a href="#explore">Explore</a>
-        <a href="#about">How it works</a>
+        <a href="index.html#explore">Explore</a>
+        <a href="index.html#about">How it works</a>
       </nav>
-      <button class="button button--small button--outline" id="headerStart">Play a round <span aria-hidden="true">↗</span></button>
+      <a class="button button--small button--outline" href="math.html">Play a round <span aria-hidden="true">↗</span></a>
     </header>
 
     <main id="top">
@@ -31,8 +31,8 @@
           <h1>Make a little<br /><em>sense</em> of it.</h1>
           <p class="hero-lede">Short, satisfying learning experiences for curious people. Start with a number puzzle that rewards creative thinking over perfect answers.</p>
           <div class="hero-actions">
-            <button class="button button--primary" id="heroStart">Try Math Them Together <span aria-hidden="true">→</span></button>
-            <a class="text-link" href="#explore">See all systems <span aria-hidden="true">↓</span></a>
+            <a class="button button--primary" href="math.html">Try Math Them Together <span aria-hidden="true">→</span></a>
+            <a class="text-link" href="index.html#explore">See all systems <span aria-hidden="true">↓</span></a>
           </div>
         </div>
         <div class="hero-art" aria-label="Illustration of a number puzzle" role="img">
@@ -52,7 +52,7 @@
         <div class="page-shell strip-inner">
           <p class="section-kicker">Your learning shelf</p>
           <p class="strip-copy">One good question is enough to get started.</p>
-          <span class="strip-count">01 / 03</span>
+          <span class="strip-count">02 / 03</span>
         </div>
       </section>
 
@@ -62,7 +62,7 @@
             <div class="card-meta"><span class="status-pill status-pill--live">Ready to play</span><span>5–10 min</span></div>
             <h2>Math Them<br /><em>Together</em></h2>
             <p>Six numbers. One target. Infinite ways to get there. Build an expression and see how close your intuition can take you.</p>
-            <button class="button button--dark" id="cardStart">Open the game <span aria-hidden="true">→</span></button>
+            <a class="button button--dark" href="math.html">Open the game <span aria-hidden="true">→</span></a>
           </div>
           <div class="number-burst" aria-hidden="true">
             <span class="number-tile tile--coral">8</span>
@@ -74,9 +74,18 @@
           </div>
         </article>
         <div class="system-grid">
-          <article class="system-card system-card--coming">
-            <div class="coming-icon" aria-hidden="true">Aa</div>
-            <div><div class="card-meta"><span>Coming next</span></div><h3>Word<br />playground</h3><p>Find the exact word for the feeling.</p></div>
+          <article class="system-card system-card--wordle">
+            <div class="wordle-icon" aria-hidden="true">
+              <span class="mini-tile mini-tile--correct">W</span>
+              <span class="mini-tile mini-tile--present">O</span>
+              <span class="mini-tile">R</span>
+            </div>
+            <div>
+              <div class="card-meta"><span class="status-pill status-pill--live">Ready to play</span><span>3–5 min</span></div>
+              <h3>Wordle</h3>
+              <p>Six guesses. Five letters. Find the word — then dip into the archive.</p>
+              <a class="button button--dark button--small" href="wordle.html">Play Wordle <span aria-hidden="true">→</span></a>
+            </div>
             <span class="card-arrow" aria-hidden="true">↗</span>
           </article>
           <article class="system-card system-card--coming system-card--lavender">
@@ -97,32 +106,10 @@
       </section>
     </main>
 
-    <section class="game-overlay" id="game" aria-labelledby="gameTitle" hidden>
-      <div class="game-panel">
-        <div class="game-topbar"><button class="icon-button" id="closeGame" aria-label="Close game">×</button><span class="game-brand">MATH / NUMBERS 01</span><button class="refresh-button" id="refreshRoundButton" aria-label="Refresh puzzle">↻ <span>Refresh puzzle</span></button><span class="round-label">ROUND <span id="roundNumber">01</span></span></div>
-        <div class="game-heading"><div><p class="eyebrow"><span class="eyebrow-dot"></span> The numbers game</p><h2 id="gameTitle">Can you hit the target?</h2><p class="game-subtitle">Take the cards to paper. Work it out yourself, then compare your route.</p></div><div class="target-box"><span>TARGET</span><strong id="target">—</strong><small>get as close as you can</small></div></div>
-        <div class="game-layout">
-          <section class="board" aria-label="Puzzle board">
-            <div class="numbers-label"><span>Your six cards</span><span>Use each card at most once</span></div>
-            <div class="number-pool" id="numberPool"></div>
-            <div class="paper-prompt"><span class="paper-prompt__icon" aria-hidden="true">✎</span><div><strong>Time to think on paper</strong><p>Try a few routes before you reveal the answers.</p></div></div>
-            <div class="game-actions"><button class="button button--outline" id="answersButton">Reveal answers</button><button class="button button--primary" id="newRoundButton">New puzzle <span aria-hidden="true">→</span></button></div>
-          </section>
-          <aside class="score-card"><div class="score-card__rule"></div><span class="score-label">Your distance</span><strong class="distance" id="distance">—</strong><span class="distance-caption" id="distanceCaption">Use all six numbers to reveal your score.</span><div class="score-divider"></div><span class="score-label">How to play</span><p>Pick a card, choose an operation, then pick another card. You can use each card once.</p><div class="score-scribble" aria-hidden="true">✳</div></aside>
-        </div>
-        <div class="game-status" id="gameStatus" role="status" aria-live="polite">Pick a number to begin your equation.</div>
-        <section class="answers-panel" id="answersPanel" hidden aria-labelledby="answersTitle">
-          <div class="answers-panel__header"><div><p class="eyebrow"><span class="eyebrow-dot"></span> Learn from the route</p><h3 id="answersTitle">A few ways to get close</h3></div><button class="icon-button" id="closeAnswers" aria-label="Close answers">×</button></div>
-          <div id="answersContent"></div>
-          <div class="strategy-strip"><strong>Ways to think</strong><span id="strategyTip">Start with scale: is your target closer to 100 or 1,000?</span></div>
-        </section>
-      </div>
-    </section>
     <nav class="mobile-nav" aria-label="Mobile navigation">
-      <a class="mobile-nav__item mobile-nav__item--active" href="#top"><span aria-hidden="true">⌂</span><span>Home</span></a>
-      <a class="mobile-nav__item" href="#explore"><span aria-hidden="true">✳</span><span>Explore</span></a>
-      <a class="mobile-nav__item" href="#about"><span aria-hidden="true">○</span><span>Profile</span></a>
+      <a class="mobile-nav__item mobile-nav__item--active" href="index.html#top"><span aria-hidden="true">⌂</span><span>Home</span></a>
+      <a class="mobile-nav__item" href="index.html#explore"><span aria-hidden="true">✳</span><span>Explore</span></a>
+      <a class="mobile-nav__item" href="index.html#about"><span aria-hidden="true">○</span><span>Profile</span></a>
     </nav>
-    <script src="app.js"></script>
   </body>
 </html>

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f6f1e8" />
+    <meta name="description" content="Wordle — guess the five-letter word in six tries." />
+    <title>Wordle — Education</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="game-page">
+    <header class="game-page-header">
+      <a class="brand" href="index.html" aria-label="Education home">
+        <span class="brand-mark" aria-hidden="true">✳</span>
+        <span>Education</span>
+      </a>
+      <a class="text-link game-page-back" href="index.html"><span aria-hidden="true">←</span> All systems</a>
+    </header>
+
+    <main class="game-panel game-panel--wordle" aria-labelledby="wordleTitle">
+      <div class="game-topbar">
+        <span class="game-brand">WORDS / WORDLE 01</span>
+        <button class="refresh-button" id="wordleNextGame" aria-label="Play a random puzzle from the archive">⟳ <span>Next game</span></button>
+        <span class="round-label">PUZZLE <span id="wordlePuzzleNumber">—</span></span>
+      </div>
+      <div class="game-heading game-heading--wordle">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-dot"></span> The word game</p>
+          <h1 id="wordleTitle" class="game-title">Guess the five-letter word</h1>
+          <p class="game-subtitle">Six tries. Green means right letter, right spot. Yellow means right letter, wrong spot.</p>
+        </div>
+        <div class="wordle-heading-actions">
+          <button class="button button--outline button--small" id="archiveToggle" aria-expanded="false" aria-controls="archivePanel">Archive <span aria-hidden="true">↓</span></button>
+        </div>
+      </div>
+      <div class="game-layout game-layout--wordle">
+        <section class="board wordle-board" aria-label="Wordle board">
+          <div class="wordle-grid" id="wordleGrid" role="grid" aria-label="Six rows of five letters"></div>
+          <div class="wordle-keyboard" id="wordleKeyboard" aria-label="On-screen keyboard"></div>
+          <div class="wordle-result" id="wordleResult" hidden>
+            <p id="wordleResultText"></p>
+            <div class="wordle-result__actions">
+              <button class="button button--primary" id="wordleResultNext">Next game <span aria-hidden="true">→</span></button>
+              <button class="button button--outline" id="wordleShare">Share</button>
+            </div>
+          </div>
+        </section>
+        <aside class="score-card score-card--wordle">
+          <div class="score-card__rule"></div>
+          <span class="score-label">Guesses left</span>
+          <strong class="distance" id="wordleGuessesLeft">6</strong>
+          <span class="distance-caption" id="wordleCaption">Type a word, or use the keyboard below.</span>
+          <div class="score-divider"></div>
+          <span class="score-label">How to play</span>
+          <p>Every guess must be a real five-letter word. Solve it, then try a random puzzle from the archive.</p>
+          <div class="score-scribble" aria-hidden="true">Aa</div>
+        </aside>
+      </div>
+      <div class="game-status" id="wordleStatus" role="status" aria-live="polite">Puzzle loaded. Type your first guess.</div>
+      <section class="answers-panel wordle-archive" id="archivePanel" hidden aria-labelledby="archiveTitle">
+        <div class="answers-panel__header">
+          <div><p class="eyebrow"><span class="eyebrow-dot"></span> Past puzzles</p><h2 id="archiveTitle" class="panel-title">The archive</h2></div>
+          <button class="icon-button" id="closeArchive" aria-label="Close archive">×</button>
+        </div>
+        <div class="archive-note-row">
+          <p class="archive-note">Every past puzzle is playable. Solved puzzles are marked; press “Next game” for a random one.</p>
+          <button class="button button--outline button--small" id="wordleToday">Today’s puzzle</button>
+        </div>
+        <div class="archive-grid" id="archiveGrid"></div>
+      </section>
+    </main>
+
+    <script src="wordle.js"></script>
+  </body>
+</html>
