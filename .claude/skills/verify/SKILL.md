@@ -1,6 +1,6 @@
 ---
 name: verify
-description: Verify the Education static site, Math Them Together, Wordle, 2048 and Pattern spotter.
+description: Verify the Education static site, Math Them Together, Wordle, 2048, Pattern spotter and Sound builder.
 ---
 
 # Verify Education
@@ -12,13 +12,14 @@ node --check app.js
 node --check wordle.js
 node --check wordle-words.js
 node --check pattern.js
+node --check sounds.js
 python3 -m http.server 8000
 ```
 
 Open `http://localhost:8000` in a browser and check:
 
 1. The dashboard loads without console errors and links to `math.html`,
-   `wordle.html`, `2048.html` and `pattern.html`.
+   `wordle.html`, `2048.html`, `pattern.html` and `sounds.html`.
 2. No game opens as an overlay or popup; each link navigates to its own page in
    the same tab.
 3. Each game page shows the Education brand and an “All systems” link, and both
@@ -36,6 +37,10 @@ Open `http://localhost:8000` in a browser and check:
    then the right one (the gap fills and the rule shows); Next pattern leads on;
    after five patterns the step-done panel offers Next step; finished steps show
    a tick and survive a reload.
-9. Escape does not close anything, focus rings stay visible, and layouts hold at
+9. Sound builder: Say it (Check reveals the sound; Got it and Needs another look both
+   move on), Find the word (wrong greys out with a hint, right moves on), Build the
+   word (tap sounds in order; a wrong tile shakes with a hint). The step-done panel
+   lists sounds marked for another look; ticks survive a reload.
+10. Escape does not close anything, focus rings stay visible, and layouts hold at
    phone width.
-10. `.claude/rules/education.md` is still accurate for the structure you tested.
+11. `.claude/rules/education.md` is still accurate for the structure you tested.

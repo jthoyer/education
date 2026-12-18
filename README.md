@@ -1,7 +1,7 @@
 # Education
 
 A front-end-only learning hub: one dashboard and standalone game pages. It
-currently ships **Math Them Together**, **Wordle**, **2048** and **Pattern spotter**.
+currently ships **Math Them Together**, **Wordle**, **2048**, **Pattern spotter** and **Sound builder**.
 
 ## Run it
 
@@ -21,6 +21,7 @@ Then visit <http://localhost:8000>.
 - `wordle-words.js` — the word lists: 496 answers and about 12,000 more accepted
   guesses (from the MIT-licensed npm package `word-list`; its notice is in the file).
 - `pattern.html` + `pattern.js` — Pattern spotter, a graded pattern game.
+- `sounds.html` + `sounds.js` — Sound builder, a graded phonics game.
 - `2048.html` — a frame around the hosted 2048 game (no code copied).
 - `apple-touch-icon.png` (180px) and `icon.svg` — the home-screen and tab icon: four pastel tiles on ink navy, one per game, with a coral dot in the gap. Every page links both.
 - `styles.css` — the shared visual system and game page styles.
@@ -29,7 +30,7 @@ Then visit <http://localhost:8000>.
 
 ## Navigation model
 
-Games are pages, not popups. The dashboard links to `math.html`, `wordle.html`, `2048.html` or `pattern.html`
+Games are pages, not popups. The dashboard links to `math.html`, `wordle.html`, `2048.html`, `pattern.html` or `sounds.html`
 in the current tab. Each game page uses the shared header: the Education brand
 and an “All systems” link both return to `index.html`. There is no close button
 and no Escape-to-close behaviour. See the ruleset before adding a game.
@@ -122,6 +123,19 @@ choose from. A wrong piece greys out with a hint and costs nothing. The right
 piece fills the gap and says what changed and what stayed. There is no score or
 clock. Patterns are generated as you play, and finished steps are remembered in
 `localStorage`.
+
+### Sound builder
+
+Eight steps of five or six sounds each: short vowels, two sets of consonants, two
+letters with one sound (`sh`, `ck`), vowel teams (`ai`, `ee`), r-sounds, sound
+pairs, and tricky spellings (`kn`, `tion`). Each step mixes three rounds. **Say
+it**: say the sound aloud, check it, and mark it "Got it" or "Needs another
+look" (nothing is marked wrong). **Find the word**: pick the word that has those
+letters. **Build the word**: tap the sounds of a word in order. There is no score
+or clock, and a wrong choice gets a hint. A "Hear the word" button uses the
+browser's speech if it has it. Finished steps are remembered in `localStorage`.
+The sounds, key words and word list are written for this site; the game is not
+affiliated with any commercial phonics programme.
 
 ### Wordle
 
