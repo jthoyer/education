@@ -10,6 +10,7 @@ From the repository root:
 ```bash
 node --check app.js
 node --check wordle.js
+node --check wordle-words.js
 node --check pattern.js
 python3 -m http.server 8000
 ```

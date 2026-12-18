@@ -18,6 +18,8 @@ Then visit <http://localhost:8000>.
 - `index.html` — the dashboard and learning shelf.
 - `math.html` + `app.js` — Math Them Together, a paper-first number game.
 - `wordle.html` + `wordle.js` — Wordle with a 30-puzzle archive.
+- `wordle-words.js` — the word lists: 496 answers and about 12,000 more accepted
+  guesses (from the MIT-licensed npm package `word-list`; its notice is in the file).
 - `pattern.html` + `pattern.js` — Pattern spotter, a graded pattern game.
 - `2048.html` — a frame around the hosted 2048 game (no code copied).
 - `apple-touch-icon.png` (180px) and `icon.svg` — the home-screen and tab icon: four pastel tiles on ink navy, one per game, with a coral dot in the gap. Every page links both.
