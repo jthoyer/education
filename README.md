@@ -19,6 +19,7 @@ Then visit <http://localhost:8000>.
 - `math.html` + `app.js` — Math Them Together, a paper-first number game.
 - `wordle.html` + `wordle.js` — Wordle with a 30-puzzle archive.
 - `2048.html` — a frame around the hosted 2048 game (no code copied).
+- `apple-touch-icon.png` (180px) and `icon.svg` — the home-screen and tab icon: the coral brand mark. Every page links both.
 - `styles.css` — the shared visual system and game page styles.
 - `.claude/rules/education.md` — the binding ruleset for this project.
 - `.claude/skills/verify/SKILL.md` — the verification recipe.
