@@ -13,6 +13,7 @@ node --check wordle.js
 node --check wordle-words.js
 node --check pattern.js
 node --check sounds.js
+node --check refresh.js
 python3 -m http.server 8000
 ```
 
@@ -46,6 +47,7 @@ Open `http://localhost:8000` in a browser and check:
 10. Science pages: `circuits.html`, `waves.html`, `crayon.html` and `fold.html` load
    their hosted game in a frame (needs network). `sandboxels.html` is a launch page:
    its button points to `https://sandboxels.r74n.com/` and opens in the same tab.
-11. Escape does not close anything, focus rings stay visible, and layouts hold at
+11. Every game page has a Refresh button in its header; clicking it reloads the page.
+12. Escape does not close anything, focus rings stay visible, and layouts hold at
    phone width.
-12. `.claude/rules/education.md` is still accurate for the structure you tested.
+13. `.claude/rules/education.md` is still accurate for the structure you tested.

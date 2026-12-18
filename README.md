@@ -29,6 +29,7 @@ Then visit <http://localhost:8000>.
 - `2048.html`, `circuits.html`, `waves.html`, `crayon.html`, `fold.html` — frames around hosted games (no code copied).
 - `sandboxels.html` — a launch page. Sandboxels blocks framing, so the page describes it and links to the maker's site.
 - `apple-touch-icon.png` (180px) and `icon.svg` — the home-screen and tab icon: four pastel tiles on ink navy, one per game, with a coral dot in the gap. Every page links both.
+- `refresh.js` — wires the Refresh button in every game page header (for the home-screen web app, which has no browser reload).
 - `styles.css` — the shared visual system and game page styles.
 - `.claude/rules/education.md` — the binding ruleset for this project.
 - `.claude/skills/verify/SKILL.md` — the verification recipe.

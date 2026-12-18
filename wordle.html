@@ -22,7 +22,10 @@
         <span class="brand-mark" aria-hidden="true">✳</span>
         <span>Education</span>
       </a>
-      <a class="text-link game-page-back" href="index.html"><span aria-hidden="true">←</span> All systems</a>
+      <div class="game-page-actions">
+        <button class="refresh-button" type="button" data-refresh aria-label="Refresh this page"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.5-5.8"/><path d="M20 4v5h-5"/></svg> Refresh</button>
+        <a class="text-link game-page-back" href="index.html"><span aria-hidden="true">←</span> All systems</a>
+      </div>
     </header>
 
     <main class="game-panel game-panel--wordle" aria-labelledby="wordleTitle">
@@ -81,5 +84,6 @@
 
     <script src="wordle-words.js"></script>
     <script src="wordle.js"></script>
+    <script src="refresh.js"></script>
   </body>
 </html>

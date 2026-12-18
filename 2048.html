@@ -22,7 +22,10 @@
         <span class="brand-mark" aria-hidden="true">✳</span>
         <span>Education</span>
       </a>
-      <a class="text-link game-page-back" href="index.html"><span aria-hidden="true">←</span> All systems</a>
+      <div class="game-page-actions">
+        <button class="refresh-button" type="button" data-refresh aria-label="Refresh this page"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.5-5.8"/><path d="M20 4v5h-5"/></svg> Refresh</button>
+        <a class="text-link game-page-back" href="index.html"><span aria-hidden="true">←</span> All systems</a>
+      </div>
     </header>
 
     <main class="game-panel" aria-labelledby="gameTitle">
@@ -44,5 +47,6 @@
       <p class="game-status frame-note">Click the board, then use the arrow keys. On a phone, swipe.</p>
       <p class="frame-credit">This game is hosted by its maker, not copied here. 2048 was created by Gabriele Cirulli. <a class="text-link" href="https://mgarciaisaia.github.io/2048/" rel="noopener">Open the original <span aria-hidden="true">↗</span></a></p>
     </main>
+    <script src="refresh.js"></script>
   </body>
 </html>

@@ -23,6 +23,9 @@ break the rule.
 - A game page uses the shared game page shell: the `game-page` body class,
   the `game-page-header` with the Education brand linking to `index.html`,
   and an "All systems" back link to `index.html`.
+- Every game page header has a Refresh button (`data-refresh`, wired by
+  `refresh.js`) beside "All systems". A home-screen web app has no browser
+  reload, so the page supplies one. It reloads in place and is not a close button.
 - Game pages have no close button and no Escape-to-close behaviour. Returning
   to the hub is a normal link navigation.
 - **Hosted games.** A game made and hosted by someone else (today: 2048, the two PhET simulations, Crayon Contraptions and Fold & Fly) is
@@ -120,7 +123,7 @@ break the rule.
 
 ## 9. Verification
 
-- Static: `node --check app.js` and `node --check wordle.js` `node --check wordle-words.js`, and `node --check pattern.js`, `node --check sounds.js` (2048 has no script here).
+- Static: `node --check refresh.js`, `node --check app.js` and `node --check wordle.js` `node --check wordle-words.js`, and `node --check pattern.js`, `node --check sounds.js` (2048 has no script here).
 - Serve with `python3 -m http.server 8000` or open the files directly.
 - Confirm: dashboard loads clean; each game link lands on its own page; no
   overlay appears; the back link returns to the dashboard; the game's core

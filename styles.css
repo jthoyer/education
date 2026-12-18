@@ -312,3 +312,9 @@
   .shelf--five>.shelf-card{grid-column:span 2}
   .shelf--five>.shelf-card:nth-child(n+4){grid-column:span 3}
 }
+
+.game-page-actions{display:flex;align-items:center;gap:18px}
+.refresh-button{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 15px;font-weight:700;font-size:13px}
+.refresh-button:hover{border-color:var(--coral);color:var(--coral-dark)}
+.refresh-button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@media(max-width:760px){.game-page-actions{gap:12px}.refresh-button{padding:8px 12px;font-size:12px}}
