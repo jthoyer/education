@@ -279,6 +279,8 @@ const captionEl = $("wordleCaption");
 const puzzleNumberEl = $("wordlePuzzleNumber");
 const archivePanel = $("archivePanel");
 const archiveGrid = $("archiveGrid");
+const noticeEl = $("wordleNotice");
+let noticeTimer = 0;
 
 const state = {
   answerIndex: 0,
@@ -351,6 +353,7 @@ function loadPuzzle(index) {
   state.won = false;
   puzzleNumberEl.textContent = String(state.puzzleNumber).padStart(3, "0");
   resultPanel.hidden = true;
+  hideNotice();
   captionEl.textContent = "Type a word, or use the keyboard below.";
   status.textContent = `Puzzle ${state.puzzleNumber} loaded. Type your first guess.`;
   renderGrid();
@@ -468,22 +471,47 @@ function updateScoreboard() {
 }
 
 function announce(message) {
-  status.textContent = message;
+  // Clear first so a repeated message is read again.
+  status.textContent = "";
+  window.requestAnimationFrame(() => { status.textContent = message; });
+}
+
+// A visible message under the grid, for a guess that cannot be played.
+// Screen readers get the same words through the status region.
+function showNotice(message) {
+  noticeEl.textContent = message;
+  noticeEl.hidden = false;
+  window.clearTimeout(noticeTimer);
+  noticeTimer = window.setTimeout(hideNotice, 3000);
+  const rowEl = grid.children[state.guesses.length];
+  if (rowEl) {
+    rowEl.classList.remove("wordle-row--shake");
+    void rowEl.offsetWidth;
+    rowEl.classList.add("wordle-row--shake");
+  }
+  announce(message);
+}
+
+function hideNotice() {
+  window.clearTimeout(noticeTimer);
+  noticeEl.hidden = true;
+  noticeEl.textContent = "";
 }
 
 function submitGuess() {
   if (state.over) return;
   if (state.current.length < 5) {
-    announce("Not enough letters. Each guess needs five letters.");
+    showNotice("Not enough letters. Each guess needs five letters.");
     return;
   }
   if (!WORDLE_VALID.has(state.current)) {
-    announce(`“${state.current.toUpperCase()}” is not in this word list. Try another word.`);
+    showNotice(`“${state.current.toUpperCase()}” is not in the word list. Try another word.`);
     return;
   }
   const scores = evaluate(state.current, state.answer);
   state.guesses.push({ word: state.current, scores });
   updateKeyStates(scores, state.current);
+  hideNotice();
   state.current = "";
   const solved = state.guesses[state.guesses.length - 1].word === state.answer;
   const exhausted = state.guesses.length === 6;
@@ -518,6 +546,7 @@ function submitGuess() {
 
 function addLetter(letter) {
   if (state.over || state.current.length >= 5) return;
+  hideNotice();
   state.current += letter;
   const tile = grid.children[state.guesses.length].children[state.current.length - 1];
   tile.classList.add("wordle-tile--pop");
@@ -526,6 +555,7 @@ function addLetter(letter) {
 
 function removeLetter() {
   if (state.over || !state.current.length) return;
+  hideNotice();
   state.current = state.current.slice(0, -1);
   paintRow(state.guesses.length);
 }

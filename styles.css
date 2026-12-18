@@ -105,6 +105,9 @@
 .wordle-row{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
 .wordle-tile{width:58px;height:58px;display:grid;place-items:center;border:2px solid #d5d0c6;border-radius:10px;background:var(--paper);font:600 28px var(--display);text-transform:uppercase;line-height:1;transition:transform .12s ease,background .18s ease,border-color .18s ease}
 .wordle-tile--filled{border-color:var(--ink)}
+.wordle-notice{margin:0;padding:10px 16px;border-radius:12px;background:#fbe3dc;border:1px solid var(--coral);color:var(--coral-dark);font-weight:700;font-size:14px;text-align:center;max-width:470px}
+.wordle-row--shake{animation:row-shake .4s ease}
+@keyframes row-shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
 .wordle-tile--pop{animation:tile-pop .12s ease}
 .wordle-tile--correct{background:#4f7f3a;border-color:#4f7f3a;color:#fff}
 .wordle-tile--present{background:var(--yellow);border-color:#d9b64d;color:var(--ink)}
