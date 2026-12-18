@@ -13,7 +13,7 @@ node --check wordle.js
 node --check wordle-words.js
 node --check pattern.js
 node --check sounds.js
-node --check refresh.js
+node --check appbar.js
 python3 -m http.server 8000
 ```
 
@@ -49,6 +49,7 @@ Open `http://localhost:8000` in a browser and check:
    their hosted game in a frame (needs network). `sandboxels.html` is a launch page:
    its button points to `https://sandboxels.r74n.com/` and opens in the same tab.
 11. Every game page has a Refresh button in its header; clicking it reloads the page.
-12. Escape does not close anything, focus rings stay visible, and layouts hold at
+12. On a phone, the bottom app bar (Home, Continue, Refresh) shows on the dashboard and every game page. Continue opens the last other game played, or reads "Games" when none; Refresh reloads.
+13. Escape does not close anything, focus rings stay visible, and layouts hold at
    phone width.
-13. `.claude/rules/education.md` is still accurate for the structure you tested.
+14. `.claude/rules/education.md` is still accurate for the structure you tested.

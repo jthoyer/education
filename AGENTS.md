@@ -9,7 +9,7 @@ Non-negotiables:
 - No popups, overlays, modals, or full-screen dialogs for games.
 - Every game is a standalone page (`math.html`, `wordle.html`, `2048.html`, `pattern.html`, `sounds.html`, the science and Build & test pages, …).
 - The dashboard is shelved by subject. Put a new game on its subject shelf and update the counts.
-- Every game page has a Refresh button in its header (`refresh.js`).
+- Every game page has a Refresh button in its header, and phones get a bottom app bar (Home, Continue, Refresh), both from `appbar.js`.
 - Dashboard game actions link to those pages in the current tab, and every game
   page links back to `index.html`.
 - Games made by others are linked and framed, not copied, unless we must change them.
