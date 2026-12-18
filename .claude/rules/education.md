@@ -16,7 +16,7 @@ break the rule.
 ## 2. Games are standalone pages
 
 - Every game lives in its own HTML file at the repository root:
-  `math.html`, `wordle.html`, `2048.html`, `pattern.html`, and any future game.
+  `math.html`, `wordle.html`, `2048.html`, `pattern.html`, `sounds.html`, and any future game.
 - A game page loads `styles.css` plus only the scripts it needs (a game may
   keep its word or puzzle data in its own file, as `wordle-words.js` does).
 - A game page uses the shared game page shell: the `game-page` body class,
@@ -49,7 +49,7 @@ break the rule.
   a status pill, a short description, and a direct link.
 - A playable card links to its page. An unbuilt card is marked "Coming next"
   and must not link to a missing file.
-- Keep the shelf count (`04 / 04`) in step with playable systems versus total
+- Keep the shelf count (`05 / 05`) in step with playable systems versus total
   systems.
 - The shelf is a grid of equal cards (art, status pill, skill, title, blurb,
   one button). When a system is planned but unbuilt, show it below the shelf
@@ -69,6 +69,10 @@ break the rule.
 - Pattern spotter is graded in steps of five patterns. A wrong answer gets a
   hint and no penalty; a right answer says what changed and what stayed.
   Patterns are made up as you play, and progress is the steps finished.
+- Sound builder drills a few sounds at a time in three kinds of round: say it
+  (self-checked, no marking), find the word, build the word. A wrong answer gets
+  a hint and no penalty. Its words and key words are written for this site; do
+  not copy a commercial phonics programme's lists, order or name.
 - Every result screen offers one clear next action.
 
 ## 6. Visual system
@@ -106,7 +110,7 @@ break the rule.
 
 ## 9. Verification
 
-- Static: `node --check app.js` and `node --check wordle.js` `node --check wordle-words.js`, and `node --check pattern.js` (2048 has no script here).
+- Static: `node --check app.js` and `node --check wordle.js` `node --check wordle-words.js`, and `node --check pattern.js`, `node --check sounds.js` (2048 has no script here).
 - Serve with `python3 -m http.server 8000` or open the files directly.
 - Confirm: dashboard loads clean; each game link lands on its own page; no
   overlay appears; the back link returns to the dashboard; the game's core

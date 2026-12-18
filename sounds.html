@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f6f1e8" />
+    <meta name="description" content="Sound builder — say the sound, find the word, then build it from its sounds." />
+    <title>Sound builder — Education</title>
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-title" content="Education" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="game-page">
+    <header class="game-page-header">
+      <a class="brand" href="index.html" aria-label="Education home">
+        <span class="brand-mark" aria-hidden="true">✳</span>
+        <span>Education</span>
+      </a>
+      <a class="text-link game-page-back" href="index.html"><span aria-hidden="true">←</span> All systems</a>
+    </header>
+
+    <main class="game-panel" aria-labelledby="soundTitle">
+      <div class="game-topbar">
+        <span class="game-brand">PHONICS / SOUND BUILDER 05</span>
+        <span class="round-label">STEP <span id="soundStepNumber">1</span> OF <span id="soundStepTotal">8</span></span>
+      </div>
+      <div class="game-heading">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-dot"></span> The sound game</p>
+          <h1 id="soundTitle" class="game-title">Say it. Find it. Build it.</h1>
+          <p class="game-subtitle">Letters make sounds. Practise a few at a time, then use them to build words. No score and no clock.</p>
+        </div>
+      </div>
+
+      <section class="board pattern-board" aria-label="Sound builder board">
+        <div class="step-picker" id="soundSteps" role="group" aria-label="Choose a step"></div>
+        <div id="soundPlay">
+          <p class="numbers-label"><span id="soundProgress">Card 1 of 1</span><span id="soundKind">Say it</span></p>
+          <div id="soundStage"></div>
+          <p class="pattern-note" id="soundNote"></p>
+          <div class="game-actions" id="soundActions"></div>
+        </div>
+        <div class="wordle-result" id="soundDone" hidden>
+          <p id="soundDoneText"></p>
+          <div class="wordle-result__actions">
+            <button class="button button--primary" id="soundDoneNext">Next step <span aria-hidden="true">→</span></button>
+            <button class="button button--outline" id="soundDoneAgain">Replay this step</button>
+          </div>
+        </div>
+      </section>
+      <div class="game-status" id="soundStatus" role="status" aria-live="polite">Step 1. Say each sound out loud.</div>
+    </main>
+    <script src="sounds.js"></script>
+  </body>
+</html>
