@@ -279,6 +279,8 @@ const captionEl = $("wordleCaption");
 const puzzleNumberEl = $("wordlePuzzleNumber");
 const archivePanel = $("archivePanel");
 const archiveGrid = $("archiveGrid");
+const noticeEl = $("wordleNotice");
+let noticeTimer = 0;
 
 const state = {
   answerIndex: 0,
@@ -351,6 +353,7 @@ function loadPuzzle(index) {
   state.won = false;
   puzzleNumberEl.textContent = String(state.puzzleNumber).padStart(3, "0");
   resultPanel.hidden = true;
+  hideNotice();
   captionEl.textContent = "Type a word, or use the keyboard below.";
   status.textContent = `Puzzle ${state.puzzleNumber} loaded. Type your first guess.`;
   renderGrid();
@@ -359,35 +362,52 @@ function loadPuzzle(index) {
   renderArchive();
 }
 
-function renderGrid() {
+function buildGrid() {
   grid.innerHTML = "";
   for (let row = 0; row < 6; row += 1) {
     const rowEl = document.createElement("div");
     rowEl.className = "wordle-row";
     rowEl.setAttribute("role", "row");
-    const guess = state.guesses[row];
-    const letters = guess ? guess.word : row === state.guesses.length ? state.current : "";
-    const scores = guess ? guess.scores : [];
     for (let col = 0; col < 5; col += 1) {
       const tile = document.createElement("div");
       tile.className = "wordle-tile";
       tile.setAttribute("role", "gridcell");
-      const letter = letters[col] || "";
-      tile.textContent = letter;
-      if (letter) tile.classList.add("wordle-tile--filled");
-      if (scores[col]) {
-        tile.classList.add(`wordle-tile--${scores[col]}`);
-        tile.setAttribute("aria-label", `${letter.toUpperCase()}, ${scores[col]}`);
-      } else if (letter) {
-        tile.setAttribute("aria-label", letter.toUpperCase());
-      }
+      tile.addEventListener("animationend", () => tile.classList.remove("wordle-tile--pop"));
       rowEl.appendChild(tile);
     }
     grid.appendChild(rowEl);
   }
 }
 
-function renderKeyboard() {
+// Update one row in place, so tiles are never rebuilt or re-animated.
+function paintRow(row) {
+  const rowEl = grid.children[row];
+  if (!rowEl) return;
+  const guess = state.guesses[row];
+  const letters = guess ? guess.word : row === state.guesses.length ? state.current : "";
+  const scores = guess ? guess.scores : [];
+  for (let col = 0; col < 5; col += 1) {
+    const tile = rowEl.children[col];
+    const letter = letters[col] || "";
+    tile.textContent = letter;
+    tile.className = "wordle-tile" + (tile.classList.contains("wordle-tile--pop") ? " wordle-tile--pop" : "");
+    tile.removeAttribute("aria-label");
+    if (letter) tile.classList.add("wordle-tile--filled");
+    if (scores[col]) {
+      tile.classList.add(`wordle-tile--${scores[col]}`);
+      tile.setAttribute("aria-label", `${letter.toUpperCase()}, ${scores[col]}`);
+    } else if (letter) {
+      tile.setAttribute("aria-label", letter.toUpperCase());
+    }
+  }
+}
+
+function renderGrid() {
+  if (grid.children.length !== 6) buildGrid();
+  for (let row = 0; row < 6; row += 1) paintRow(row);
+}
+
+function buildKeyboard() {
   keyboard.innerHTML = "";
   WORDLE_KEYS.forEach((keys) => {
     const rowEl = document.createElement("div");
@@ -409,14 +429,22 @@ function renderKeyboard() {
         button.textContent = key;
         button.setAttribute("aria-label", `Letter ${key.toUpperCase()}`);
       }
-      if (key.length === 1 && state.keyStates[key]) {
-        const keyState = state.keyStates[key];
-        button.classList.add(`wordle-key--${keyState}`);
-        button.setAttribute("aria-label", `Letter ${key.toUpperCase()}, ${keyState}`);
-      }
       rowEl.appendChild(button);
     });
     keyboard.appendChild(rowEl);
+  });
+}
+
+// Update key colours and labels in place, so keyboard focus stays on the key.
+function renderKeyboard() {
+  if (!keyboard.children.length) buildKeyboard();
+  keyboard.querySelectorAll(".wordle-key").forEach((button) => {
+    const key = button.dataset.key;
+    if (key.length !== 1) return;
+    button.classList.remove("wordle-key--absent", "wordle-key--present", "wordle-key--correct");
+    const keyState = state.keyStates[key];
+    if (keyState) button.classList.add(`wordle-key--${keyState}`);
+    button.setAttribute("aria-label", keyState ? `Letter ${key.toUpperCase()}, ${keyState}` : `Letter ${key.toUpperCase()}`);
   });
 }
 
@@ -443,22 +471,47 @@ function updateScoreboard() {
 }
 
 function announce(message) {
-  status.textContent = message;
+  // Clear first so a repeated message is read again.
+  status.textContent = "";
+  window.requestAnimationFrame(() => { status.textContent = message; });
+}
+
+// A visible message under the grid, for a guess that cannot be played.
+// Screen readers get the same words through the status region.
+function showNotice(message) {
+  noticeEl.textContent = message;
+  noticeEl.hidden = false;
+  window.clearTimeout(noticeTimer);
+  noticeTimer = window.setTimeout(hideNotice, 3000);
+  const rowEl = grid.children[state.guesses.length];
+  if (rowEl) {
+    rowEl.classList.remove("wordle-row--shake");
+    void rowEl.offsetWidth;
+    rowEl.classList.add("wordle-row--shake");
+  }
+  announce(message);
+}
+
+function hideNotice() {
+  window.clearTimeout(noticeTimer);
+  noticeEl.hidden = true;
+  noticeEl.textContent = "";
 }
 
 function submitGuess() {
   if (state.over) return;
   if (state.current.length < 5) {
-    announce("Not enough letters. Each guess needs five letters.");
+    showNotice("Not enough letters. Each guess needs five letters.");
     return;
   }
   if (!WORDLE_VALID.has(state.current)) {
-    announce(`“${state.current.toUpperCase()}” is not in this word list. Try another word.`);
+    showNotice(`“${state.current.toUpperCase()}” is not in the word list. Try another word.`);
     return;
   }
   const scores = evaluate(state.current, state.answer);
   state.guesses.push({ word: state.current, scores });
   updateKeyStates(scores, state.current);
+  hideNotice();
   state.current = "";
   const solved = state.guesses[state.guesses.length - 1].word === state.answer;
   const exhausted = state.guesses.length === 6;
@@ -479,27 +532,32 @@ function submitGuess() {
     $("wordleResultNext").focus();
   } else {
     const left = 6 - state.guesses.length;
-    announce(`${left} ${left === 1 ? "guess" : "guesses"} left.`);
+    const spoken = state.guesses[state.guesses.length - 1].scores
+      .map((score, i) => `${state.guesses[state.guesses.length - 1].word[i].toUpperCase()} ${score}`).join(", ");
+    announce(`${spoken}. ${left} ${left === 1 ? "guess" : "guesses"} left.`);
   }
 
   updateScoreboard();
-  renderGrid();
+  paintRow(state.guesses.length - 1);
+  paintRow(state.guesses.length);
   renderKeyboard();
   renderArchive();
 }
 
 function addLetter(letter) {
   if (state.over || state.current.length >= 5) return;
+  hideNotice();
   state.current += letter;
-  renderGrid();
-  announce(`${state.current.toUpperCase()} — ${5 - state.current.length} letters to go.`);
+  const tile = grid.children[state.guesses.length].children[state.current.length - 1];
+  tile.classList.add("wordle-tile--pop");
+  paintRow(state.guesses.length);
 }
 
 function removeLetter() {
   if (state.over || !state.current.length) return;
+  hideNotice();
   state.current = state.current.slice(0, -1);
-  renderGrid();
-  announce(state.current ? `${state.current.toUpperCase()} entered.` : "Guess cleared.");
+  paintRow(state.guesses.length);
 }
 
 function handleKey(key) {
@@ -570,7 +628,6 @@ function shareResult() {
 function init() {
   const index = todayIndex();
   loadPuzzle(index);
-  updateScoreboard();
 }
 
 keyboard.addEventListener("click", (event) => {
