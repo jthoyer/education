@@ -1,7 +1,7 @@
 # Education
 
 A front-end-only learning hub: one dashboard and standalone game pages. It
-currently ships **Math Them Together**, **Wordle** and **2048**.
+currently ships **Math Them Together**, **Wordle**, **2048** and **Pattern spotter**.
 
 ## Run it
 
@@ -18,15 +18,16 @@ Then visit <http://localhost:8000>.
 - `index.html` — the dashboard and learning shelf.
 - `math.html` + `app.js` — Math Them Together, a paper-first number game.
 - `wordle.html` + `wordle.js` — Wordle with a 30-puzzle archive.
+- `pattern.html` + `pattern.js` — Pattern spotter, a graded pattern game.
 - `2048.html` — a frame around the hosted 2048 game (no code copied).
-- `apple-touch-icon.png` (180px) and `icon.svg` — the home-screen and tab icon: the coral brand mark. Every page links both.
+- `apple-touch-icon.png` (180px) and `icon.svg` — the home-screen and tab icon: four pastel tiles on ink navy, one per game, with a coral dot in the gap. Every page links both.
 - `styles.css` — the shared visual system and game page styles.
 - `.claude/rules/education.md` — the binding ruleset for this project.
 - `.claude/skills/verify/SKILL.md` — the verification recipe.
 
 ## Navigation model
 
-Games are pages, not popups. The dashboard links to `math.html`, `wordle.html` or `2048.html`
+Games are pages, not popups. The dashboard links to `math.html`, `wordle.html`, `2048.html` or `pattern.html`
 in the current tab. Each game page uses the shared header: the Education brand
 and an “All systems” link both return to `index.html`. There is no close button
 and no Escape-to-close behaviour. See the ruleset before adding a game.
@@ -76,7 +77,7 @@ cards are presented clearly, but calculations happen with pen and paper.
 ### Mobile behaviour
 
 The front screen is a hero and a shelf of equal cards, one per playable
-system, with a dashed "Coming next" card below. At phone widths the shelf stacks
+system, in a two-column grid (a "Coming next" card appears below when a system is unbuilt). At phone widths the shelf stacks
 into one column of compact cards, and a persistent
 bottom navigation keeps Home, Explore, and Profile within thumb reach. Game
 pages drop the dashboard navigation and use the shared game header, with the
@@ -110,6 +111,15 @@ constraints to notice. Reveal answers to compare routes; closeness is the goal.
 Slide the tiles with the arrow keys (or swipe). Equal tiles merge when they
 touch. Reach the 2048 tile. The game is by Gabriele Cirulli; the version framed
 here is hosted at `mgarciaisaia.github.io/2048`.
+
+### Pattern spotter
+
+Six steps, five patterns each: Repeats, Counting on, Skips, Grow and shrink, Two
+steps, and Taking turns. Each pattern shows a row with a gap and four pieces to
+choose from. A wrong piece greys out with a hint and costs nothing. The right
+piece fills the gap and says what changed and what stayed. There is no score or
+clock. Patterns are generated as you play, and finished steps are remembered in
+`localStorage`.
 
 ### Wordle
 

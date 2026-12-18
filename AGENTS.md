@@ -7,9 +7,10 @@ file before changing the project.
 Non-negotiables:
 
 - No popups, overlays, modals, or full-screen dialogs for games.
-- Every game is a standalone page (`math.html`, `wordle.html`, `2048.html`, …).
+- Every game is a standalone page (`math.html`, `wordle.html`, `2048.html`, `pattern.html`, …).
 - Dashboard game actions link to those pages in the current tab, and every game
   page links back to `index.html`.
 - Games made by others are linked and framed, not copied, unless we must change them.
+- Pattern spotter has no timer, score or penalty: a wrong answer gets a hint.
 - Math Them Together stays paper-first; Wordle stays a six-guess five-letter game.
 - Run `node --check` on changed scripts and exercise the page in a browser.
