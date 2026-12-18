@@ -1,6 +1,6 @@
 ---
 name: verify
-description: Verify the Education static site, Math Them Together, Wordle, 2048, Pattern spotter and Sound builder.
+description: Verify the Education static site, Math Them Together, Wordle, 2048, Pattern spotter, Sound builder and the science games.
 ---
 
 # Verify Education
@@ -19,7 +19,9 @@ python3 -m http.server 8000
 Open `http://localhost:8000` in a browser and check:
 
 1. The dashboard loads without console errors and links to `math.html`,
-   `wordle.html`, `2048.html`, `pattern.html` and `sounds.html`.
+   `wordle.html`, `2048.html`, `pattern.html`, `sounds.html`, `circuits.html`,
+   `waves.html`, `crayon.html`, `fold.html` and `sandboxels.html`. The shelf nav
+   pills jump to each of the three shelves, and the counts read `10 / 10`.
 2. No game opens as an overlay or popup; each link navigates to its own page in
    the same tab.
 3. Each game page shows the Education brand and an “All systems” link, and both
@@ -41,6 +43,9 @@ Open `http://localhost:8000` in a browser and check:
    move on), Find the word (wrong greys out with a hint, right moves on), Build the
    word (tap sounds in order; a wrong tile shakes with a hint). The step-done panel
    lists sounds marked for another look; ticks survive a reload.
-10. Escape does not close anything, focus rings stay visible, and layouts hold at
+10. Science pages: `circuits.html`, `waves.html`, `crayon.html` and `fold.html` load
+   their hosted game in a frame (needs network). `sandboxels.html` is a launch page:
+   its button points to `https://sandboxels.r74n.com/` and opens in the same tab.
+11. Escape does not close anything, focus rings stay visible, and layouts hold at
    phone width.
-11. `.claude/rules/education.md` is still accurate for the structure you tested.
+12. `.claude/rules/education.md` is still accurate for the structure you tested.
