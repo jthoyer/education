@@ -22,7 +22,10 @@
         <span class="brand-mark" aria-hidden="true">✳</span>
         <span>Education</span>
       </a>
-      <a class="text-link game-page-back" href="index.html"><span aria-hidden="true">←</span> All systems</a>
+      <div class="game-page-actions">
+        <button class="refresh-button" type="button" data-refresh aria-label="Refresh this page"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.5-5.8"/><path d="M20 4v5h-5"/></svg> Refresh</button>
+        <a class="text-link game-page-back" href="index.html"><span aria-hidden="true">←</span> All systems</a>
+      </div>
     </header>
 
     <main class="game-panel" aria-labelledby="gameTitle">
@@ -44,5 +47,6 @@
       <p class="game-status frame-note">Draw one line, then press GO. If it fails, Undo and try a new angle. There is a Hint button.</p>
       <p class="frame-credit">This game is hosted by its maker, not copied here. It is by winchxyz and shared under the MIT licence. <a class="text-link" href="https://winchxyz.github.io/crayon-contraptions/" rel="noopener">Open the original <span aria-hidden="true">↗</span></a></p>
     </main>
+    <script src="refresh.js"></script>
   </body>
 </html>

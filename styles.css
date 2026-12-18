@@ -312,3 +312,24 @@
   .shelf--five>.shelf-card{grid-column:span 2}
   .shelf--five>.shelf-card:nth-child(n+4){grid-column:span 3}
 }
+
+.game-page-actions{display:flex;align-items:center;gap:18px}
+.refresh-button{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 15px;font-weight:700;font-size:13px}
+.refresh-button:hover{border-color:var(--coral);color:var(--coral-dark)}
+.refresh-button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@media(max-width:760px){.game-page-actions{gap:12px}.refresh-button{padding:8px 12px;font-size:12px}}
+
+.shelf-picker{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:56px}
+.shelf-tile{position:relative;display:flex;flex-direction:column;gap:6px;padding:20px 20px 22px;border:1px solid var(--line);border-radius:22px;background:var(--card);min-height:150px;transition:transform .18s ease}
+.shelf-tile:hover{transform:translateY(-3px)}
+.shelf-tile:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.shelf-tile::before{content:"";position:absolute;inset:0 0 auto 0;height:8px;border-radius:22px 22px 0 0;background:var(--tile,var(--mint))}
+.shelf-tile--mint{--tile:var(--mint)}.shelf-tile--blue{--tile:var(--blue)}.shelf-tile--yellow{--tile:var(--yellow)}.shelf-tile--peach{--tile:#fbe3dc}
+.shelf-tile__count{display:grid;place-items:center;width:28px;height:28px;border-radius:99px;background:var(--ink);color:#fff;font-size:12px;font-weight:700;margin-top:6px}
+.shelf-tile strong{font:600 22px/1.1 var(--display);letter-spacing:-.03em}
+.shelf-tile>span:last-child{color:var(--muted);font-size:13px;line-height:1.4}
+.art-card--shot{top:2px;right:22px;padding:10px 12px;transform:rotate(5deg)}
+.art-card--shot svg{display:block}
+@media(max-width:1000px){.shelf-picker{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.shelf-picker{gap:10px;margin-bottom:36px}.shelf-tile{min-height:0;padding:16px 14px}.shelf-tile strong{font-size:18px}.shelf-tile>span:last-child{font-size:12px}.art-card--shot{top:-6px;right:4px;padding:6px 8px}.art-card--shot svg{width:76px;height:auto}}
+.strip-count{white-space:nowrap}

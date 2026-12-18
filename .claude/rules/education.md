@@ -17,15 +17,19 @@ break the rule.
 
 - Every game lives in its own HTML file at the repository root:
   `math.html`, `wordle.html`, `2048.html`, `pattern.html`, `sounds.html`, `circuits.html`,
-  `waves.html`, `crayon.html`, `fold.html`, `sandboxels.html`, and any future game.
+  `waves.html`, `crayon.html`, `fold.html`, `sandboxels.html`, `projectile.html`, `balance.html`,
+  `area.html`, `functions.html`, `fractions.html`, and any future game.
 - A game page loads `styles.css` plus only the scripts it needs (a game may
   keep its word or puzzle data in its own file, as `wordle-words.js` does).
 - A game page uses the shared game page shell: the `game-page` body class,
   the `game-page-header` with the Education brand linking to `index.html`,
   and an "All systems" back link to `index.html`.
+- Every game page header has a Refresh button (`data-refresh`, wired by
+  `refresh.js`) beside "All systems". A home-screen web app has no browser
+  reload, so the page supplies one. It reloads in place and is not a close button.
 - Game pages have no close button and no Escape-to-close behaviour. Returning
   to the hub is a normal link navigation.
-- **Hosted games.** A game made and hosted by someone else (today: 2048, the two PhET simulations, Crayon Contraptions and Fold & Fly) is
+- **Hosted games.** A game made and hosted by someone else (today: 2048, the PhET simulations, Crayon Contraptions and Fold & Fly) is
   not copied here. Its page uses the same shell and embeds the maker's site in
   an inline `iframe` with a descriptive `title`, plus a credit and an
   "Open the original" link. The frame sits in the page flow, never over it.
@@ -54,12 +58,12 @@ break the rule.
   a status pill, a short description, and a direct link.
 - A playable card links to its page. An unbuilt card is marked "Coming next"
   and must not link to a missing file.
-- Games sit on subject shelves: Numbers & patterns, Words & reading, Science &
-  engineering. Each shelf is a `section.shelf-group` with a heading, a note and
+- Games sit on subject shelves: Numbers & patterns, Build & test, Science &
+  engineering, Words & reading. A shelf picker of four tiles under the hero jumps to each. Each shelf is a `section.shelf-group` with a heading, a note and
   a game count; the shelf nav at the top links to each one. A new game goes on
   the shelf for its subject. Start a new shelf only when a subject has two
   games or more.
-- Keep the shelf count (`10 / 10`) and each shelf's count in step with playable
+- Keep the shelf count (`15 / 15`) and each shelf's count in step with playable
   systems versus total systems.
 - Each shelf is a grid of equal cards (art, status pill, skill, title, blurb,
   one button). When a system is planned but unbuilt, show it below the shelf
@@ -120,7 +124,7 @@ break the rule.
 
 ## 9. Verification
 
-- Static: `node --check app.js` and `node --check wordle.js` `node --check wordle-words.js`, and `node --check pattern.js`, `node --check sounds.js` (2048 has no script here).
+- Static: `node --check refresh.js`, `node --check app.js` and `node --check wordle.js` `node --check wordle-words.js`, and `node --check pattern.js`, `node --check sounds.js` (2048 has no script here).
 - Serve with `python3 -m http.server 8000` or open the files directly.
 - Confirm: dashboard loads clean; each game link lands on its own page; no
   overlay appears; the back link returns to the dashboard; the game's core

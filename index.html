@@ -34,13 +34,13 @@
         <div class="hero-copy">
           <p class="eyebrow"><span class="eyebrow-dot"></span> A little practice, every day</p>
           <h1>Make a little<br /><em>sense</em> of it.</h1>
-          <p class="hero-lede">Ten games for curious people, shelved by subject: numbers, words and science. Pick one and play for ten minutes.</p>
+          <p class="hero-lede">Fifteen games for curious people, on four shelves: numbers, building, science and words. Pick one and play for ten minutes.</p>
           <div class="hero-actions">
-            <a class="button button--primary" href="index.html#explore">Pick a game <span aria-hidden="true">↓</span></a>
-            <a class="text-link" href="math.html">Or start with numbers <span aria-hidden="true">→</span></a>
+            <a class="button button--primary" href="index.html#explore">Pick a shelf <span aria-hidden="true">↓</span></a>
+            <a class="text-link" href="projectile.html">Or fire a cannon <span aria-hidden="true">→</span></a>
           </div>
         </div>
-        <div class="hero-art" aria-label="Illustration of the three games: a number puzzle, a word grid and a sliding tile board" role="img">
+        <div class="hero-art" aria-label="Illustration of four games: a number puzzle, a word grid, a sliding tile board and a cannon shot" role="img">
           <div class="orbit orbit--one"></div>
           <div class="orbit orbit--two"></div>
           <div class="equation-card">
@@ -54,6 +54,9 @@
             <span class="mini-tile">R</span>
             <span class="mini-tile mini-tile--absent">D</span>
           </div>
+          <div class="art-card art-card--shot">
+            <svg viewBox="0 0 120 70" width="120" height="70" focusable="false" aria-hidden="true"><path d="M14 52Q56 -6 104 56" fill="none" stroke="#182331" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/><circle cx="14" cy="56" r="8" fill="#f4775c" stroke="#182331" stroke-width="3"/><ellipse cx="104" cy="62" rx="12" ry="4" fill="#fff" stroke="#182331" stroke-width="3"/></svg>
+          </div>
           <div class="art-card art-card--slide">
             <span class="slide-tile">2</span><span class="slide-tile slide-tile--4">4</span>
             <span class="slide-tile slide-tile--8">8</span><span class="slide-tile slide-tile--16">16</span>
@@ -64,16 +67,17 @@
       <section class="intro-strip" id="explore">
         <div class="page-shell strip-inner">
           <p class="section-kicker">Your learning shelf</p>
-          <p class="strip-copy">Ten to play today. Pick any.</p>
-          <span class="strip-count">10 / 10</span>
+          <p class="strip-copy">Fifteen to play today. Pick a shelf.</p>
+          <span class="strip-count">15 / 15</span>
         </div>
       </section>
 
       <section class="systems page-shell" aria-label="Playable systems, by subject">
-        <nav class="shelf-nav" aria-label="Jump to a subject shelf">
-          <a href="index.html#shelf-numbers">Numbers &amp; patterns <span>3</span></a>
-          <a href="index.html#shelf-words">Words &amp; reading <span>2</span></a>
-          <a href="index.html#shelf-science">Science &amp; engineering <span>5</span></a>
+        <nav class="shelf-picker" aria-label="Pick a shelf">
+          <a class="shelf-tile shelf-tile--mint" href="index.html#shelf-numbers"><span class="shelf-tile__count">3</span><strong>Numbers &amp; patterns</strong><span>Math Them Together, Pattern spotter, 2048</span></a>
+          <a class="shelf-tile shelf-tile--blue" href="index.html#shelf-build"><span class="shelf-tile__count">5</span><strong>Build &amp; test</strong><span>Fire a cannon, balance a plank, build a rectangle</span></a>
+          <a class="shelf-tile shelf-tile--yellow" href="index.html#shelf-science"><span class="shelf-tile__count">5</span><strong>Science &amp; engineering</strong><span>Circuits, waves, sand and paper planes</span></a>
+          <a class="shelf-tile shelf-tile--peach" href="index.html#shelf-words"><span class="shelf-tile__count">2</span><strong>Words &amp; reading</strong><span>Wordle and Sound builder</span></a>
         </nav>
         <section class="shelf-group" id="shelf-numbers" aria-labelledby="shelf-numbers-title">
           <header class="shelf-head">
@@ -134,43 +138,71 @@
           </article>
           </div>
         </section>
-        <section class="shelf-group" id="shelf-words" aria-labelledby="shelf-words-title">
+        <section class="shelf-group" id="shelf-build" aria-labelledby="shelf-build-title">
           <header class="shelf-head">
-            <div><p class="section-kicker">Shelf 02</p><h2 id="shelf-words-title">Words &amp; reading</h2></div>
-            <p class="shelf-head__note">Spelling, sounds and word detective work.</p>
-            <span class="strip-count">02 games</span>
+            <div><p class="section-kicker">Shelf 02</p><h2 id="shelf-build-title">Build &amp; test</h2></div>
+            <p class="shelf-head__note">Maths you do with your hands. Make it, test it, fix it.</p>
+            <span class="strip-count">05 games</span>
           </header>
-          <div class="shelf">
-          <article class="shelf-card shelf-card--word">
-            <div class="shelf-art" aria-hidden="true">
-              <div class="wordle-row-art number-row">
-                <span class="mini-tile mini-tile--correct">W</span>
-                <span class="mini-tile mini-tile--present">O</span>
-                <span class="mini-tile">R</span>
-                <span class="mini-tile mini-tile--absent">D</span>
-                <span class="mini-tile">S</span>
-              </div>
+          <div class="shelf shelf--five">
+          <article class="shelf-card shelf-card--projectile">
+            <div class="shelf-art shelf-art--blue" aria-hidden="true">
+              <svg class="art-svg" viewBox="0 0 160 100" width="160" height="100" focusable="false"><path d="M30 56Q78 -8 126 80" fill="none" stroke="#182331" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/><g transform="rotate(-24 34 62)"><rect x="14" y="52" width="40" height="18" rx="8" fill="#f4775c" stroke="#182331" stroke-width="3.5"/></g><circle cx="30" cy="72" r="11" fill="#f5d477" stroke="#182331" stroke-width="3.5"/><ellipse cx="128" cy="86" rx="20" ry="5" fill="#fff" stroke="#182331" stroke-width="3"/><ellipse cx="128" cy="86" rx="8" ry="2.5" fill="#f4775c"/></svg>
             </div>
             <div class="shelf-body">
-              <div class="card-meta"><span class="status-pill status-pill--live">Ready to play</span><span>3–5 min</span></div>
-              <p class="shelf-skill">Words</p>
-              <h3>Wordle</h3>
-              <p class="shelf-desc">Six guesses, five letters. Find the word, then dip into the archive.</p>
-              <a class="button button--dark" href="wordle.html">Play Wordle <span aria-hidden="true">→</span></a>
+              <div class="card-meta"><span class="status-pill status-pill--live">Ready to play</span><span>10–20 min</span></div>
+              <p class="shelf-skill">Angles &amp; estimating</p>
+              <h3>Projectile Motion</h3>
+              <p class="shelf-desc">Fire a cannon at a target. Change the angle and speed, then predict where it lands.</p>
+              <a class="button button--dark" href="projectile.html">Fire away <span aria-hidden="true">→</span></a>
             </div>
           </article>
-          <article class="shelf-card shelf-card--sounds">
-            <div class="shelf-art" aria-hidden="true">
-              <div class="sound-chips">
-                <span class="sound-chip">sh</span><span class="sound-chip">ay</span><span class="sound-chip">ck</span><span class="sound-chip">ng</span>
-              </div>
+          <article class="shelf-card shelf-card--balance">
+            <div class="shelf-art shelf-art--mint" aria-hidden="true">
+              <svg class="art-svg" viewBox="0 0 160 100" width="160" height="100" focusable="false"><path d="M80 52l-18 38h36z" fill="#f5d477" stroke="#182331" stroke-width="3.5" stroke-linejoin="round"/><g transform="rotate(-9 80 52)"><rect x="22" y="46" width="116" height="9" rx="4" fill="#fffdf8" stroke="#182331" stroke-width="3.5"/><rect x="30" y="26" width="26" height="20" rx="4" fill="#f4775c" stroke="#182331" stroke-width="3.5"/><rect x="108" y="36" width="16" height="10" rx="3" fill="#c4ddea" stroke="#182331" stroke-width="3"/></g></svg>
             </div>
             <div class="shelf-body">
-              <div class="card-meta"><span class="status-pill status-pill--live">Ready to play</span><span>5–10 min</span></div>
-              <p class="shelf-skill">Phonics</p>
-              <h3>Sound builder</h3>
-              <p class="shelf-desc">Say the sound, find the word, then build it from its sounds. Eight short steps.</p>
-              <a class="button button--dark" href="sounds.html">Play Sound builder <span aria-hidden="true">→</span></a>
+              <div class="card-meta"><span class="status-pill status-pill--live">Ready to play</span><span>10–15 min</span></div>
+              <p class="shelf-skill">Balance &amp; weight</p>
+              <h3>Balancing Act</h3>
+              <p class="shelf-desc">Balance a seesaw with bricks and friends. Weight and distance both count.</p>
+              <a class="button button--dark" href="balance.html">Try to balance <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+          <article class="shelf-card shelf-card--area">
+            <div class="shelf-art shelf-art--yellow" aria-hidden="true">
+              <svg class="art-svg" viewBox="0 0 160 100" width="160" height="100" focusable="false"><rect x="36" y="14" width="88" height="72" rx="4" fill="#fffdf8" stroke="#182331" stroke-width="3.5"/><rect x="36" y="14" width="52" height="42" fill="#b8dfc4" stroke="#182331" stroke-width="3.5"/><path d="M88 14v72M36 56h88" stroke="#182331" stroke-width="3.5"/><text x="62" y="41" font-family="Fraunces,serif" font-size="17" font-weight="700" text-anchor="middle" fill="#182331">12</text><text x="106" y="75" font-family="Fraunces,serif" font-size="17" font-weight="700" text-anchor="middle" fill="#182331">3</text></svg>
+            </div>
+            <div class="shelf-body">
+              <div class="card-meta"><span class="status-pill status-pill--live">Ready to play</span><span>10–15 min</span></div>
+              <p class="shelf-skill">Multiplication</p>
+              <h3>Area Model Multiplication</h3>
+              <p class="shelf-desc">Build a rectangle to see why 12 × 11 makes 132. Split it into easy parts.</p>
+              <a class="button button--dark" href="area.html">Build a rectangle <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+          <article class="shelf-card shelf-card--functions">
+            <div class="shelf-art shelf-art--lavender" aria-hidden="true">
+              <svg class="art-svg" viewBox="0 0 160 100" width="160" height="100" focusable="false"><path d="M44 34l16 4h40l16-4v32l-16-4H60l-16 4z" fill="#c4ddea" stroke="#182331" stroke-width="3.5" stroke-linejoin="round"/><rect x="14" y="40" width="22" height="20" rx="5" fill="#fffdf8" stroke="#182331" stroke-width="3"/><text x="25" y="55" font-family="Fraunces,serif" font-size="14" font-weight="700" text-anchor="middle" fill="#182331">2</text><rect x="124" y="40" width="22" height="20" rx="5" fill="#f5d477" stroke="#182331" stroke-width="3"/><text x="135" y="55" font-family="Fraunces,serif" font-size="14" font-weight="700" text-anchor="middle" fill="#182331">?</text><text x="80" y="56" font-family="Fraunces,serif" font-size="15" font-weight="700" text-anchor="middle" fill="#182331">+3</text></svg>
+            </div>
+            <div class="shelf-body">
+              <div class="card-meta"><span class="status-pill status-pill--live">Ready to play</span><span>10–15 min</span></div>
+              <p class="shelf-skill">Rules &amp; patterns</p>
+              <h3>Function Builder</h3>
+              <p class="shelf-desc">Feed numbers into a machine and work out the rule hiding inside.</p>
+              <a class="button button--dark" href="functions.html">Feed the machine <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+          <article class="shelf-card shelf-card--fractions">
+            <div class="shelf-art shelf-art--peach" aria-hidden="true">
+              <svg class="art-svg" viewBox="0 0 160 100" width="160" height="100" focusable="false"><circle cx="80" cy="50" r="36" fill="#fffdf8" stroke="#182331" stroke-width="3.5"/><path d="M80 50V14A36 36 0 0 1 116 50z" fill="#f4775c" stroke="#182331" stroke-width="3.5" stroke-linejoin="round"/><path d="M116 50A36 36 0 0 1 80 86V50z" fill="#f4775c" stroke="#182331" stroke-width="3.5" stroke-linejoin="round"/><path d="M80 50L54.5 75.5M80 50l-25.5-25.5M80 50h-36" stroke="#182331" stroke-width="3.5" stroke-linecap="round"/></svg>
+            </div>
+            <div class="shelf-body">
+              <div class="card-meta"><span class="status-pill status-pill--live">Ready to play</span><span>10–15 min</span></div>
+              <p class="shelf-skill">Fractions</p>
+              <h3>Fractions: Intro</h3>
+              <p class="shelf-desc">Cut shapes into equal parts and shade some. One fraction, many pictures.</p>
+              <a class="button button--dark" href="fractions.html">Build a fraction <span aria-hidden="true">→</span></a>
             </div>
           </article>
           </div>
@@ -240,6 +272,47 @@
               <h3>Fold &amp; Fly</h3>
               <p class="shelf-desc">Choose your folds, throw the plane and see why it flew.</p>
               <a class="button button--dark" href="fold.html">Play Fold &amp; Fly <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+          </div>
+        </section>
+        <section class="shelf-group" id="shelf-words" aria-labelledby="shelf-words-title">
+          <header class="shelf-head">
+            <div><p class="section-kicker">Shelf 04</p><h2 id="shelf-words-title">Words &amp; reading</h2></div>
+            <p class="shelf-head__note">Spelling, sounds and word detective work.</p>
+            <span class="strip-count">02 games</span>
+          </header>
+          <div class="shelf">
+          <article class="shelf-card shelf-card--word">
+            <div class="shelf-art" aria-hidden="true">
+              <div class="wordle-row-art number-row">
+                <span class="mini-tile mini-tile--correct">W</span>
+                <span class="mini-tile mini-tile--present">O</span>
+                <span class="mini-tile">R</span>
+                <span class="mini-tile mini-tile--absent">D</span>
+                <span class="mini-tile">S</span>
+              </div>
+            </div>
+            <div class="shelf-body">
+              <div class="card-meta"><span class="status-pill status-pill--live">Ready to play</span><span>3–5 min</span></div>
+              <p class="shelf-skill">Words</p>
+              <h3>Wordle</h3>
+              <p class="shelf-desc">Six guesses, five letters. Find the word, then dip into the archive.</p>
+              <a class="button button--dark" href="wordle.html">Play Wordle <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+          <article class="shelf-card shelf-card--sounds">
+            <div class="shelf-art" aria-hidden="true">
+              <div class="sound-chips">
+                <span class="sound-chip">sh</span><span class="sound-chip">ay</span><span class="sound-chip">ck</span><span class="sound-chip">ng</span>
+              </div>
+            </div>
+            <div class="shelf-body">
+              <div class="card-meta"><span class="status-pill status-pill--live">Ready to play</span><span>5–10 min</span></div>
+              <p class="shelf-skill">Phonics</p>
+              <h3>Sound builder</h3>
+              <p class="shelf-desc">Say the sound, find the word, then build it from its sounds. Eight short steps.</p>
+              <a class="button button--dark" href="sounds.html">Play Sound builder <span aria-hidden="true">→</span></a>
             </div>
           </article>
           </div>

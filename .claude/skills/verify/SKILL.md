@@ -13,6 +13,7 @@ node --check wordle.js
 node --check wordle-words.js
 node --check pattern.js
 node --check sounds.js
+node --check refresh.js
 python3 -m http.server 8000
 ```
 
@@ -20,8 +21,8 @@ Open `http://localhost:8000` in a browser and check:
 
 1. The dashboard loads without console errors and links to `math.html`,
    `wordle.html`, `2048.html`, `pattern.html`, `sounds.html`, `circuits.html`,
-   `waves.html`, `crayon.html`, `fold.html` and `sandboxels.html`. The shelf nav
-   pills jump to each of the three shelves, and the counts read `10 / 10`.
+   `waves.html`, `crayon.html`, `fold.html` and `sandboxels.html`, `projectile.html`, `balance.html`, `area.html`,
+   `functions.html` and `fractions.html`. The four shelf tiles jump to each shelf, and the counts read `15 / 15`.
 2. No game opens as an overlay or popup; each link navigates to its own page in
    the same tab.
 3. Each game page shows the Education brand and an “All systems” link, and both
@@ -43,9 +44,11 @@ Open `http://localhost:8000` in a browser and check:
    move on), Find the word (wrong greys out with a hint, right moves on), Build the
    word (tap sounds in order; a wrong tile shakes with a hint). The step-done panel
    lists sounds marked for another look; ticks survive a reload.
-10. Science pages: `circuits.html`, `waves.html`, `crayon.html` and `fold.html` load
+10. Science and Build & test pages: `circuits.html`, `waves.html`, `crayon.html`, `fold.html`, `projectile.html`, `balance.html`, `area.html`,
+   `functions.html` and `fractions.html` load
    their hosted game in a frame (needs network). `sandboxels.html` is a launch page:
    its button points to `https://sandboxels.r74n.com/` and opens in the same tab.
-11. Escape does not close anything, focus rings stay visible, and layouts hold at
+11. Every game page has a Refresh button in its header; clicking it reloads the page.
+12. Escape does not close anything, focus rings stay visible, and layouts hold at
    phone width.
-12. `.claude/rules/education.md` is still accurate for the structure you tested.
+13. `.claude/rules/education.md` is still accurate for the structure you tested.

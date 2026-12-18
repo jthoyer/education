@@ -1,10 +1,11 @@
 # Education
 
 A front-end-only learning hub: one dashboard and standalone game pages. It
-currently ships ten games on three subject shelves.
+currently ships fifteen games on four subject shelves.
 
 - **Numbers & patterns:** Math Them Together, Pattern spotter, 2048.
 - **Words & reading:** Wordle, Sound builder.
+- **Build & test:** Projectile Motion, Balancing Act, Area Model Multiplication, Function Builder, Fractions: Intro.
 - **Science & engineering:** Sandboxels, Circuit Construction Kit, Wave Interference, Crayon Contraptions, Fold & Fly.
 
 ## Run it
@@ -26,9 +27,10 @@ Then visit <http://localhost:8000>.
   guesses (from the MIT-licensed npm package `word-list`; its notice is in the file).
 - `pattern.html` + `pattern.js` — Pattern spotter, a graded pattern game.
 - `sounds.html` + `sounds.js` — Sound builder, a graded phonics game.
-- `2048.html`, `circuits.html`, `waves.html`, `crayon.html`, `fold.html` — frames around hosted games (no code copied).
+- `2048.html`, `circuits.html`, `waves.html`, `crayon.html`, `fold.html`, `projectile.html`, `balance.html`, `area.html`, `functions.html`, `fractions.html` — frames around hosted games (no code copied).
 - `sandboxels.html` — a launch page. Sandboxels blocks framing, so the page describes it and links to the maker's site.
 - `apple-touch-icon.png` (180px) and `icon.svg` — the home-screen and tab icon: four pastel tiles on ink navy, one per game, with a coral dot in the gap. Every page links both.
+- `refresh.js` — wires the Refresh button in every game page header (for the home-screen web app, which has no browser reload).
 - `styles.css` — the shared visual system and game page styles.
 - `.claude/rules/education.md` — the binding ruleset for this project.
 - `.claude/skills/verify/SKILL.md` — the verification recipe.
@@ -131,6 +133,18 @@ Five hosted games, all free to play in the browser.
 - **Fold & Fly** by StewAlexander-com (MIT): fold a paper plane and test the flight.
 
 We have checked that each page loads and links back. We have not played the framed games in depth.
+
+### Build & test
+
+Maths you do with your hands. Five hosted PhET simulations (University of Colorado Boulder, free to use with credit).
+
+- **Projectile Motion:** fire a cannon, change angle and speed, predict where it lands.
+- **Balancing Act:** balance a seesaw. Weight and distance both count.
+- **Area Model Multiplication:** a multiplication is a rectangle. Split it to see the parts.
+- **Function Builder:** feed numbers into a machine and find the hidden rule.
+- **Fractions: Intro:** cut shapes into equal parts and shade some.
+
+Each one loaded in a frame at desktop and phone width. We tried a first move in each: the cannon fired, the plank tilted, the area changed its numbers, and Function Builder and Fractions opened their first screen. We have not played every mode. Density and Desmos Marbleslides were left out: Density is more science than maths, and Marbleslides opens a teacher sign-in page, not a game.
 
 ### Pattern spotter
 
