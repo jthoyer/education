@@ -16,7 +16,7 @@ break the rule.
 ## 2. Games are standalone pages
 
 - Every game lives in its own HTML file at the repository root:
-  `math.html`, `wordle.html`, `2048.html`, and any future game.
+  `math.html`, `wordle.html`, `2048.html`, `pattern.html`, and any future game.
 - A game page loads `styles.css` plus only the script it needs.
 - A game page uses the shared game page shell: the `game-page` body class,
   the `game-page-header` with the Education brand linking to `index.html`,
@@ -48,10 +48,12 @@ break the rule.
   a status pill, a short description, and a direct link.
 - A playable card links to its page. An unbuilt card is marked "Coming next"
   and must not link to a missing file.
-- Keep the shelf count (`03 / 04`) in step with playable systems versus total
+- Keep the shelf count (`04 / 04`) in step with playable systems versus total
   systems.
 - The shelf is a grid of equal cards (art, status pill, skill, title, blurb,
-  one button). "Coming next" sits below it as a dashed, unlinked card.
+  one button). When a system is planned but unbuilt, show it below the shelf
+  as a dashed, unlinked "Coming next" card. Today every system is built, so
+  there is none.
 - Remove dead game markup and unused scripts from the dashboard when a game
   moves to its own page.
 
@@ -62,6 +64,9 @@ break the rule.
   learner work on paper before revealing routes.
 - Wordle gives six guesses, marks right letter/right spot and right letter/
   wrong spot, and only accepts five-letter words from its word list.
+- Pattern spotter is graded in steps of five patterns. A wrong answer gets a
+  hint and no penalty; a right answer says what changed and what stayed.
+  Patterns are made up as you play, and progress is the steps finished.
 - Every result screen offers one clear next action.
 
 ## 6. Visual system
@@ -99,7 +104,7 @@ break the rule.
 
 ## 9. Verification
 
-- Static: `node --check app.js` and `node --check wordle.js` (2048 has no script here).
+- Static: `node --check app.js` and `node --check wordle.js` and `node --check pattern.js` (2048 has no script here).
 - Serve with `python3 -m http.server 8000` or open the files directly.
 - Confirm: dashboard loads clean; each game link lands on its own page; no
   overlay appears; the back link returns to the dashboard; the game's core

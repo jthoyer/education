@@ -1,6 +1,6 @@
 ---
 name: verify
-description: Verify the Education static site, Math Them Together, Wordle and 2048.
+description: Verify the Education static site, Math Them Together, Wordle, 2048 and Pattern spotter.
 ---
 
 # Verify Education
@@ -10,13 +10,14 @@ From the repository root:
 ```bash
 node --check app.js
 node --check wordle.js
+node --check pattern.js
 python3 -m http.server 8000
 ```
 
 Open `http://localhost:8000` in a browser and check:
 
 1. The dashboard loads without console errors and links to `math.html`,
-   `wordle.html` and `2048.html`.
+   `wordle.html`, `2048.html` and `pattern.html`.
 2. No game opens as an overlay or popup; each link navigates to its own page in
    the same tab.
 3. Each game page shows the Education brand and an “All systems” link, and both
@@ -30,6 +31,10 @@ Open `http://localhost:8000` in a browser and check:
    reload.
 7. 2048: the page loads the hosted game in its frame (needs network), the board
    takes arrow keys after a click, and the credit and original link show.
-8. Escape does not close anything, focus rings stay visible, and layouts hold at
+8. Pattern spotter: pick a wrong piece (it greys out and a hint shows, no penalty),
+   then the right one (the gap fills and the rule shows); Next pattern leads on;
+   after five patterns the step-done panel offers Next step; finished steps show
+   a tick and survive a reload.
+9. Escape does not close anything, focus rings stay visible, and layouts hold at
    phone width.
-9. `.claude/rules/education.md` is still accurate for the structure you tested.
+10. `.claude/rules/education.md` is still accurate for the structure you tested.
