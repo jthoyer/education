@@ -1,6 +1,6 @@
 ---
 name: verify
-description: Verify the Education static site, Math Them Together and Wordle.
+description: Verify the Education static site, Math Them Together, Wordle and 2048.
 ---
 
 # Verify Education
@@ -15,8 +15,8 @@ python3 -m http.server 8000
 
 Open `http://localhost:8000` in a browser and check:
 
-1. The dashboard loads without console errors and links to `math.html` and
-   `wordle.html`.
+1. The dashboard loads without console errors and links to `math.html`,
+   `wordle.html` and `2048.html`.
 2. No game opens as an overlay or popup; each link navigates to its own page in
    the same tab.
 3. Each game page shows the Education brand and an “All systems” link, and both
@@ -28,6 +28,8 @@ Open `http://localhost:8000` in a browser and check:
 6. Wordle: solve or exhaust six guesses, confirm the result panel, Next game,
    Share, the archive toggle, Today’s puzzle, and that solved puzzles survive a
    reload.
-7. Escape does not close anything, focus rings stay visible, and layouts hold at
+7. 2048: the page loads the hosted game in its frame (needs network), the board
+   takes arrow keys after a click, and the credit and original link show.
+8. Escape does not close anything, focus rings stay visible, and layouts hold at
    phone width.
-8. `.claude/rules/education.md` is still accurate for the structure you tested.
+9. `.claude/rules/education.md` is still accurate for the structure you tested.

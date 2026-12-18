@@ -16,13 +16,19 @@ break the rule.
 ## 2. Games are standalone pages
 
 - Every game lives in its own HTML file at the repository root:
-  `math.html`, `wordle.html`, and any future game.
+  `math.html`, `wordle.html`, `2048.html`, and any future game.
 - A game page loads `styles.css` plus only the script it needs.
 - A game page uses the shared game page shell: the `game-page` body class,
   the `game-page-header` with the Education brand linking to `index.html`,
   and an "All systems" back link to `index.html`.
 - Game pages have no close button and no Escape-to-close behaviour. Returning
   to the hub is a normal link navigation.
+- **Hosted games.** A game made and hosted by someone else (today: 2048) is
+  not copied here. Its page uses the same shell and embeds the maker's site in
+  an inline `iframe` with a descriptive `title`, plus a credit and an
+  "Open the original" link. The frame sits in the page flow, never over it.
+  Copy a game into this repo only when we need to change it (see README,
+  "Link or clone").
 - Game page titles and headings are unique and descriptive, and each page has
   exactly one `h1`.
 
@@ -42,8 +48,10 @@ break the rule.
   a status pill, a short description, and a direct link.
 - A playable card links to its page. An unbuilt card is marked "Coming next"
   and must not link to a missing file.
-- Keep the shelf count (`02 / 03`) in step with playable systems versus total
+- Keep the shelf count (`03 / 04`) in step with playable systems versus total
   systems.
+- The shelf is a grid of equal cards (art, status pill, skill, title, blurb,
+  one button). "Coming next" sits below it as a dashed, unlinked card.
 - Remove dead game markup and unused scripts from the dashboard when a game
   moves to its own page.
 
@@ -91,7 +99,7 @@ break the rule.
 
 ## 9. Verification
 
-- Static: `node --check app.js` and `node --check wordle.js`.
+- Static: `node --check app.js` and `node --check wordle.js` (2048 has no script here).
 - Serve with `python3 -m http.server 8000` or open the files directly.
 - Confirm: dashboard loads clean; each game link lands on its own page; no
   overlay appears; the back link returns to the dashboard; the game's core

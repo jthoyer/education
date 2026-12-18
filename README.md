@@ -1,7 +1,7 @@
 # Education
 
 A front-end-only learning hub: one dashboard and standalone game pages. It
-currently ships **Math Them Together** and **Wordle**.
+currently ships **Math Them Together**, **Wordle** and **2048**.
 
 ## Run it
 
@@ -18,13 +18,14 @@ Then visit <http://localhost:8000>.
 - `index.html` — the dashboard and learning shelf.
 - `math.html` + `app.js` — Math Them Together, a paper-first number game.
 - `wordle.html` + `wordle.js` — Wordle with a 30-puzzle archive.
+- `2048.html` — a frame around the hosted 2048 game (no code copied).
 - `styles.css` — the shared visual system and game page styles.
 - `.claude/rules/education.md` — the binding ruleset for this project.
 - `.claude/skills/verify/SKILL.md` — the verification recipe.
 
 ## Navigation model
 
-Games are pages, not popups. The dashboard links to `math.html` or `wordle.html`
+Games are pages, not popups. The dashboard links to `math.html`, `wordle.html` or `2048.html`
 in the current tab. Each game page uses the shared header: the Education brand
 and an “All systems” link both return to `index.html`. There is no close button
 and no Escape-to-close behaviour. See the ruleset before adding a game.
@@ -73,11 +74,25 @@ cards are presented clearly, but calculations happen with pen and paper.
 
 ### Mobile behaviour
 
-At phone widths, the dashboard becomes a compact discovery feed: the featured
-system leads, upcoming systems become a horizontal card shelf, and a persistent
+The front screen is a hero and a shelf of equal cards, one per playable
+system, with a dashed "Coming next" card below. At phone widths the shelf stacks
+into one column of compact cards, and a persistent
 bottom navigation keeps Home, Explore, and Profile within thumb reach. Game
 pages drop the dashboard navigation and use the shared game header, with the
 panel running edge to edge and the board stacking above the score card.
+
+## Link or clone
+
+Our point of view: **link by default, clone only to change.**
+
+- A hub's value is the shelf and the shared shell, not the code of each game.
+  Framing a game keeps its maintenance with its maker and costs us one small
+  page.
+- Clone (copy with licence and credit) only when we must change the game: fix
+  accessibility, remove third-party calls, or keep it working offline.
+- Trade-offs of linking: we depend on the host staying up, and the host
+  controls what loads. 2048, for example, loads a Twitter share widget inside
+  the frame. Check each game before adding it, and drop it if it breaks.
 
 ## Game rules
 
@@ -88,6 +103,12 @@ large numbers (25, 50, 75, 100), plus a target from 100–999. Use each card at
 most once and work through addition, subtraction, multiplication, and division
 on paper. Division by zero and divisions that leave a remainder are useful
 constraints to notice. Reveal answers to compare routes; closeness is the goal.
+
+### 2048
+
+Slide the tiles with the arrow keys (or swipe). Equal tiles merge when they
+touch. Reach the 2048 tile. The game is by Gabriele Cirulli; the version framed
+here is hosted at `mgarciaisaia.github.io/2048`.
 
 ### Wordle
 
