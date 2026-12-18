@@ -1,7 +1,11 @@
 # Education
 
 A front-end-only learning hub: one dashboard and standalone game pages. It
-currently ships **Math Them Together**, **Wordle**, **2048**, **Pattern spotter** and **Sound builder**.
+currently ships ten games on three subject shelves.
+
+- **Numbers & patterns:** Math Them Together, Pattern spotter, 2048.
+- **Words & reading:** Wordle, Sound builder.
+- **Science & engineering:** Sandboxels, Circuit Construction Kit, Wave Interference, Crayon Contraptions, Fold & Fly.
 
 ## Run it
 
@@ -22,7 +26,8 @@ Then visit <http://localhost:8000>.
   guesses (from the MIT-licensed npm package `word-list`; its notice is in the file).
 - `pattern.html` + `pattern.js` — Pattern spotter, a graded pattern game.
 - `sounds.html` + `sounds.js` — Sound builder, a graded phonics game.
-- `2048.html` — a frame around the hosted 2048 game (no code copied).
+- `2048.html`, `circuits.html`, `waves.html`, `crayon.html`, `fold.html` — frames around hosted games (no code copied).
+- `sandboxels.html` — a launch page. Sandboxels blocks framing, so the page describes it and links to the maker's site.
 - `apple-touch-icon.png` (180px) and `icon.svg` — the home-screen and tab icon: four pastel tiles on ink navy, one per game, with a coral dot in the gap. Every page links both.
 - `styles.css` — the shared visual system and game page styles.
 - `.claude/rules/education.md` — the binding ruleset for this project.
@@ -30,7 +35,7 @@ Then visit <http://localhost:8000>.
 
 ## Navigation model
 
-Games are pages, not popups. The dashboard links to `math.html`, `wordle.html`, `2048.html`, `pattern.html` or `sounds.html`
+Games are pages, not popups. The dashboard links to `math.html`, `wordle.html`, `2048.html`, `pattern.html`, `sounds.html` or a science page
 in the current tab. Each game page uses the shared header: the Education brand
 and an “All systems” link both return to `index.html`. There is no close button
 and no Escape-to-close behaviour. See the ruleset before adding a game.
@@ -97,7 +102,8 @@ Our point of view: **link by default, clone only to change.**
   accessibility, remove third-party calls, or keep it working offline.
 - Trade-offs of linking: we depend on the host staying up, and the host
   controls what loads. 2048, for example, loads a Twitter share widget inside
-  the frame. Check each game before adding it, and drop it if it breaks.
+  the frame. Check each game before adding it, and drop it if it breaks. If a
+  host blocks framing, use a launch page, as Sandboxels does.
 
 ## Game rules
 
@@ -114,6 +120,17 @@ constraints to notice. Reveal answers to compare routes; closeness is the goal.
 Slide the tiles with the arrow keys (or swipe). Equal tiles merge when they
 touch. Reach the 2048 tile. The game is by Gabriele Cirulli; the version framed
 here is hosted at `mgarciaisaia.github.io/2048`.
+
+### Science & engineering
+
+Five hosted games, all free to play in the browser.
+
+- **Sandboxels** by R74n: pour sand, water, fire and plants and see what reacts. Open-ended, so the page carries a note for grown-ups.
+- **Circuit Construction Kit: DC** and **Wave Interference** by PhET, University of Colorado Boulder.
+- **Crayon Contraptions** by winchxyz (MIT): draw a ramp and set off the chain reaction.
+- **Fold & Fly** by StewAlexander-com (MIT): fold a paper plane and test the flight.
+
+We have checked that each page loads and links back. We have not played the framed games in depth.
 
 ### Pattern spotter
 

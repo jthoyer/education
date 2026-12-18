@@ -16,7 +16,8 @@ break the rule.
 ## 2. Games are standalone pages
 
 - Every game lives in its own HTML file at the repository root:
-  `math.html`, `wordle.html`, `2048.html`, `pattern.html`, `sounds.html`, and any future game.
+  `math.html`, `wordle.html`, `2048.html`, `pattern.html`, `sounds.html`, `circuits.html`,
+  `waves.html`, `crayon.html`, `fold.html`, `sandboxels.html`, and any future game.
 - A game page loads `styles.css` plus only the scripts it needs (a game may
   keep its word or puzzle data in its own file, as `wordle-words.js` does).
 - A game page uses the shared game page shell: the `game-page` body class,
@@ -24,12 +25,16 @@ break the rule.
   and an "All systems" back link to `index.html`.
 - Game pages have no close button and no Escape-to-close behaviour. Returning
   to the hub is a normal link navigation.
-- **Hosted games.** A game made and hosted by someone else (today: 2048) is
+- **Hosted games.** A game made and hosted by someone else (today: 2048, the two PhET simulations, Crayon Contraptions and Fold & Fly) is
   not copied here. Its page uses the same shell and embeds the maker's site in
   an inline `iframe` with a descriptive `title`, plus a credit and an
   "Open the original" link. The frame sits in the page flow, never over it.
   Copy a game into this repo only when we need to change it (see README,
   "Link or clone").
+- **Games that refuse framing.** Test every hosted game in a frame first. If
+  the host blocks framing (Sandboxels does), the page is a launch page: same
+  shell, a short description, a credit, and one link that opens the maker's
+  site in the same tab. Never frame a blank page.
 - Game page titles and headings are unique and descriptive, and each page has
   exactly one `h1`.
 
@@ -49,9 +54,14 @@ break the rule.
   a status pill, a short description, and a direct link.
 - A playable card links to its page. An unbuilt card is marked "Coming next"
   and must not link to a missing file.
-- Keep the shelf count (`05 / 05`) in step with playable systems versus total
-  systems.
-- The shelf is a grid of equal cards (art, status pill, skill, title, blurb,
+- Games sit on subject shelves: Numbers & patterns, Words & reading, Science &
+  engineering. Each shelf is a `section.shelf-group` with a heading, a note and
+  a game count; the shelf nav at the top links to each one. A new game goes on
+  the shelf for its subject. Start a new shelf only when a subject has two
+  games or more.
+- Keep the shelf count (`10 / 10`) and each shelf's count in step with playable
+  systems versus total systems.
+- Each shelf is a grid of equal cards (art, status pill, skill, title, blurb,
   one button). When a system is planned but unbuilt, show it below the shelf
   as a dashed, unlinked "Coming next" card. Today every system is built, so
   there is none.
