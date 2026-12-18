@@ -17,7 +17,8 @@ break the rule.
 
 - Every game lives in its own HTML file at the repository root:
   `math.html`, `wordle.html`, `2048.html`, `pattern.html`, and any future game.
-- A game page loads `styles.css` plus only the script it needs.
+- A game page loads `styles.css` plus only the scripts it needs (a game may
+  keep its word or puzzle data in its own file, as `wordle-words.js` does).
 - A game page uses the shared game page shell: the `game-page` body class,
   the `game-page-header` with the Education brand linking to `index.html`,
   and an "All systems" back link to `index.html`.
@@ -63,7 +64,8 @@ break the rule.
 - Math Them Together is paper-first. Show the cards and target; let the
   learner work on paper before revealing routes.
 - Wordle gives six guesses, marks right letter/right spot and right letter/
-  wrong spot, and only accepts five-letter words from its word list.
+  wrong spot, and only accepts five-letter words from its word list (about 12,000 words,
+  with 496 of them used as answers).
 - Pattern spotter is graded in steps of five patterns. A wrong answer gets a
   hint and no penalty; a right answer says what changed and what stayed.
   Patterns are made up as you play, and progress is the steps finished.
@@ -104,7 +106,7 @@ break the rule.
 
 ## 9. Verification
 
-- Static: `node --check app.js` and `node --check wordle.js` and `node --check pattern.js` (2048 has no script here).
+- Static: `node --check app.js` and `node --check wordle.js` `node --check wordle-words.js`, and `node --check pattern.js` (2048 has no script here).
 - Serve with `python3 -m http.server 8000` or open the files directly.
 - Confirm: dashboard loads clean; each game link lands on its own page; no
   overlay appears; the back link returns to the dashboard; the game's core
