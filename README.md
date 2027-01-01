@@ -30,7 +30,8 @@ Then visit <http://localhost:8000>.
 - `2048.html`, `circuits.html`, `waves.html`, `crayon.html`, `fold.html`, `projectile.html`, `balance.html`, `area.html`, `functions.html`, `fractions.html` — frames around hosted games (no code copied).
 - `sandboxels.html` — a launch page. Sandboxels blocks framing, so the page describes it and links to the maker's site.
 - `apple-touch-icon.png` (180px) and `icon.svg` — the home-screen and tab icon: four pastel tiles on ink navy, one per game, with a coral dot in the gap. Every page links both.
-- `appbar.js` — the phone app bar (Home, Continue, Refresh) on every page, and the Refresh button in each game page header. Built for the home-screen web app, which has no browser reload or address bar.
+- `2048-fit.js` — scales the hosted 2048 page to fill a phone or iPad screen.
+- `appbar.js` — the phone app bar (Home, Continue, Refresh) on the dashboard, and the Refresh button in each game page header. Built for the home-screen web app, which has no browser reload or address bar.
 - `styles.css` — the shared visual system and game page styles.
 - `.claude/rules/education.md` — the binding ruleset for this project.
 - `.claude/skills/verify/SKILL.md` — the verification recipe.
@@ -89,9 +90,9 @@ cards are presented clearly, but calculations happen with pen and paper.
 The front screen is a hero and a shelf of equal cards, one per playable
 system, in a two-column grid (a "Coming next" card appears below when a system is unbuilt). At phone widths the shelf stacks
 into one column of compact cards, and a persistent
-bottom navigation keeps Home, Explore, and Profile within thumb reach. Game
-pages drop the dashboard navigation and use the shared game header, with the
-panel running edge to edge and the board stacking above the score card.
+bottom navigation keeps Home, Explore, and Profile within thumb reach. On phones and
+iPads a game page fills the screen under a slim header that leads back to the
+dashboard, with the board stacking above any score card.
 
 ## Link or clone
 

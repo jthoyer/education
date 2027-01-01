@@ -27,10 +27,19 @@ break the rule.
 - Every game page header has a Refresh button (`data-refresh`, wired by
   `appbar.js`) beside "All systems". A home-screen web app has no browser
   reload, so the page supplies one. It reloads in place and is not a close button.
-- On phones, `appbar.js` adds a bottom app bar to the dashboard and every game
-  page: Home, Continue (the last other game played, kept in `localStorage`
+- On phones, `appbar.js` adds a bottom app bar to the dashboard only: Home, Continue (the last other game played, kept in `localStorage`
   inside a `try/catch`) and Refresh. It is a fixed bar, not an overlay, and it
   opens nothing over the page. The desktop layout has no bar.
+- On phones and iPads a game fills the screen. The header is slim (brand,
+  Refresh, "All systems") and is the way back; there is no bottom bar. The
+  decorative headings are hidden from sight but stay for screen readers. The
+  touch rules are one `@media` block at the end of `styles.css`.
+- Framed games (`game-page--frame`) take all the height under the header, with
+  a one- or two-line credit below. The page itself does not scroll. The short
+  credit hides the `.credit-lede` sentence; the maker and "Open the original"
+  always show.
+- `2048-fit.js` scales the hosted 2048 page so its board fills the frame. Its
+  sizes are measured from that page: re-check them if the host changes it.
 - Game pages have no close button and no Escape-to-close behaviour. Returning
   to the hub is a normal link navigation.
 - **Hosted games.** A game made and hosted by someone else (today: 2048, the PhET simulations, Crayon Contraptions and Fold & Fly) is
@@ -128,7 +137,7 @@ break the rule.
 
 ## 9. Verification
 
-- Static: `node --check appbar.js`, `node --check app.js` and `node --check wordle.js` `node --check wordle-words.js`, and `node --check pattern.js`, `node --check sounds.js` (2048 has no script here).
+- Static: `node --check appbar.js`, `node --check app.js` and `node --check wordle.js` `node --check wordle-words.js`, and `node --check pattern.js`, `node --check sounds.js`, `node --check appbar.js`, `node --check 2048-fit.js`.
 - Serve with `python3 -m http.server 8000` or open the files directly.
 - Confirm: dashboard loads clean; each game link lands on its own page; no
   overlay appears; the back link returns to the dashboard; the game's core

@@ -338,3 +338,55 @@
 .mobile-nav__item:focus-visible{outline:3px solid var(--ink);outline-offset:-3px;border-radius:12px}
 @media(max-width:760px){.game-page-actions .refresh-button{display:none}}
 .mobile-nav__item svg{display:block;margin:1px auto 2px}
+
+/* Phones and iPads: the game fills the screen under a slim header. */
+@media (max-width:760px), (any-pointer:coarse) and (max-width:1366px){
+  .game-page{padding-bottom:env(safe-area-inset-bottom)}
+  .game-page-header{width:100%;max-width:none;padding:max(2px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 2px max(12px,env(safe-area-inset-left))}
+  .game-page-header .brand{min-height:44px;font-size:16px}
+  .game-page-header .brand-mark{width:24px;height:24px;font-size:14px}
+  .game-page-actions{gap:6px}
+  .game-page-actions .refresh-button{display:inline-flex;justify-content:center;width:44px;height:44px;padding:0;gap:0;font-size:0;border:0;background:transparent;margin:0}
+  .game-page-actions .refresh-button svg{width:18px;height:18px}
+  .game-page-back{min-height:44px}
+  .game-page .game-panel{padding:10px max(12px,env(safe-area-inset-right)) 20px max(12px,env(safe-area-inset-left));margin:0 auto}
+  .game-page .game-topbar{padding-bottom:8px;gap:12px}
+  .game-page .game-brand{display:none}
+  .game-page .game-topbar:not(:has(button,.round-label)){display:none}
+  .game-page .game-heading{display:block;padding:0;margin-bottom:10px}
+  /* Headings stay for screen readers; play starts at the top. */
+  .game-page .game-heading>div:first-child{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .game-page .game-heading .target-box{margin-top:10px}
+  .game-page .wordle-heading-actions{display:flex;justify-content:flex-end;margin-top:8px}
+
+  /* Framed games take every pixel left over; no page scroll. */
+  .game-page--frame{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+  .game-page--frame .game-panel{flex:1;min-height:0;width:100%;max-width:none;display:flex;flex-direction:column;padding:0}
+  .game-page--frame .game-heading{margin:0}
+  .game-page--frame .frame-note{display:none}
+  .game-page--frame .frame-card{position:relative;flex:1;min-height:0;overflow:hidden;padding:0;border:0;border-radius:0;box-shadow:none;border-top:1px solid var(--line)}
+  .game-page--frame .game-frame{height:100%;min-height:0;aspect-ratio:auto;border-radius:0}
+  .game-page--frame .frame-credit{max-width:none;margin:0;padding:5px 12px;font-size:11px;line-height:1.35}
+  .game-page--frame .frame-credit .text-link{font-size:11px}
+  .game-page--frame .credit-lede{display:none}
+
+  /* Next game and Refresh puzzle keep their words here: they are game controls. */
+  .game-page .game-topbar .refresh-button{display:inline-flex;align-items:center;gap:6px;min-height:36px;margin:0;font-size:13px}
+  .game-page .game-topbar .refresh-button span{display:inline}
+  .game-page .game-topbar .round-label{margin-left:auto}
+
+  /* Wordle: size the tiles from the screen height so the keyboard stays in view. */
+  .game-page .game-panel--wordle .game-topbar{min-height:46px;padding-left:112px}
+  .game-page .game-panel--wordle .game-heading{position:relative;height:0;margin:0}
+  .game-page .game-panel--wordle .wordle-heading-actions{position:absolute;left:0;top:-46px;margin:0}
+  .game-page .wordle-board{padding:10px 8px;gap:10px}
+  .game-page .wordle-grid{padding:0;gap:5px}
+  .game-page .wordle-row{gap:5px}
+  .game-page .wordle-tile{width:clamp(30px,calc((100vh - 310px) / 6),min(15vw,62px));height:auto;aspect-ratio:1;font-size:22px}
+  .game-page .wordle-tile{width:clamp(30px,calc((100dvh - 310px) / 6),min(15vw,62px))}
+}
+@media (orientation:landscape) and (max-height:500px) and (any-pointer:coarse){
+  .game-page .wordle-board{display:grid;grid-template-columns:auto minmax(0,470px);justify-content:center;align-items:center;column-gap:18px}
+  .game-page .wordle-grid{grid-column:1;grid-row:1 / span 3}
+  .game-page .wordle-tile{width:clamp(28px,calc((100dvh - 145px) / 6),48px);font-size:18px}
+}
