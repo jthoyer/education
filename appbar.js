@@ -1,4 +1,5 @@
-// Phone app bar: Home, Continue, Refresh. Also wires the header Refresh button.
+// Phone app bar on the dashboard: Home, Continue, Refresh. Also wires the game header
+// Refresh button and remembers the games played.
 // A home-screen web app has no browser reload and no address bar, so the page supplies both.
 (function () {
   var KEY = "education-recent";
@@ -24,6 +25,9 @@
     button.addEventListener("click", function () { location.reload(); });
   });
 
+  // Game pages fill the screen: their header is the only way back, so no bar.
+  if (isGame) return;
+
   var last = read().filter(function (g) { return g.href !== page; })[0];
   var nav = document.createElement("nav");
   nav.className = "mobile-nav";
@@ -39,8 +43,8 @@
     return el;
   }
 
-  var home = item("a", "Home", ICON.home, { href: isGame ? "index.html" : "index.html#top" });
-  if (!isGame) home.classList.add("mobile-nav__item--active");
+  var home = item("a", "Home", ICON.home, { href: "index.html#top" });
+  home.classList.add("mobile-nav__item--active");
 
   var cont = last
     ? item("a", "Continue", ICON.play, { href: last.href, "aria-label": "Continue: " + last.title })
